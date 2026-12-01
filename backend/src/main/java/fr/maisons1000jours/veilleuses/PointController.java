@@ -30,7 +30,8 @@ public class PointController {
 
     public record DemandePoint(
             @NotBlank @Size(max = 5) String codePostal,
-            @Email @Size(max = 254) String email) {}
+            @Email @Size(max = 254) String email,
+            Boolean consentement) {}
 
     public record Statistiques(Map<String, Long> departements, long outreMer, long total) {}
 
@@ -63,9 +64,16 @@ public class PointController {
             return ResponseEntity.badRequest().body(Map.of("erreur", "Ce code postal n’est pas reconnu."));
         }
         var r = resultat.get();
+
+        // L'e-mail n'est gardé que si la personne a coché la case de consentement.
+        String email = demande.email() == null ? "" : demande.email().trim();
+        if (!email.isEmpty() && !Boolean.TRUE.equals(demande.consentement())) {
+            return ResponseEntity.badRequest().body(Map.of("erreur",
+                    "Cochez la case pour recevoir nos actions, ou laissez l’e-mail vide."));
+        }
+
         points.save(new Point(r.departement()));
 
-        String email = demande.email() == null ? "" : demande.email().trim();
         if (!email.isEmpty() && !abonnes.existsByEmailIgnoreCase(email)) {
             abonnes.save(new Abonne(email.toLowerCase()));
         }
