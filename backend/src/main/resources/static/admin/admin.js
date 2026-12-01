@@ -19,7 +19,7 @@ async function api(url, options = {}) {
     headers: { 'X-XSRF-TOKEN': csrf(), ...(options.headers || {}) } });
   // Session expirée : Spring renvoie la page de connexion au lieu du JSON
   if (res.redirected || (res.headers.get('content-type') || '').includes('text/html')) {
-    location.href = '/login'; throw new Error('non connecté');
+    location.href = '/login.html'; throw new Error('non connecté');
   }
   if (!res.ok) throw new Error(res.status);
   return res.status === 204 ? null : res.json();
@@ -237,7 +237,7 @@ document.querySelectorAll('.periods button').forEach((b) => b.addEventListener('
 $('search').addEventListener('input', rendreAbonnes);
 $('logout').addEventListener('click', async () => {
   await fetch('/logout', { method: 'POST', credentials: 'same-origin', headers: { 'X-XSRF-TOKEN': csrf() } }).catch(() => {});
-  location.href = '/login?logout';
+  location.href = '/login.html?logout';
 });
 
 (async () => {
