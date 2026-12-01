@@ -145,8 +145,8 @@ function setNuit(on) {
   document.body.classList.toggle('day', !on);
   const b = $('lampBtn');
   b.setAttribute('aria-pressed', String(on));
-  b.textContent = on ? 'éteindre ✕' : 'click me ↙';
-  $('caption').textContent = on ? 'la veilleuse est allumée. la France brille.' : 'allume la veilleuse pour voir la carte la nuit';
+  b.textContent = on ? 'Éteindre ✕' : 'Click me ↙';
+  $('caption').textContent = on ? 'La veilleuse est allumée. La France brille.' : 'Allume la veilleuse pour voir la carte la nuit';
 }
 $('lampBtn').addEventListener('click', () => setNuit(!document.body.classList.contains('night')));
 (() => { // petites étoiles du mode nuit
@@ -288,8 +288,8 @@ $('restartBtn').addEventListener('click', async () => {
 
 /* ---------- Démarrage ---------- */
 $('year').textContent = new Date().getFullYear();
-if (!DEMO) $('restartBtn').textContent = 'revoir l’animation';
-else $('restartBtn').textContent = 'recommencer la démo';
+if (!DEMO) $('restartBtn').textContent = 'Revoir l’animation';
+else $('restartBtn').textContent = 'Recommencer la démo';
 dessinerCarte();
 // Retour depuis Genially (bouton « J’ai terminé » de la dernière diapo → …/#fin)
 if (location.hash === '#fin') { finDeVideo(); $('video').scrollIntoView(); }

@@ -63,7 +63,9 @@ Terminal 2, le site : dans `config.js`, mettre `apiUrl: 'http://localhost:8080',
 
 ## Tableau de bord de l'association
 
-Quand le backend tourne, le tableau de bord est sur http://localhost:8080/admin.
+Quand le backend tourne, le tableau de bord est sur http://localhost:8080/admin. Si on n'est pas connecté, on arrive d'abord sur la page de connexion (http://localhost:8080/connexion), aux couleurs de la charte d'Ensemble pour la Petite Enfance.
+
+Pour mettre le vrai logo sur la page de connexion : déposer le logo blanc dans `backend/src/main/resources/static/` (par exemple `logo-epe-blanc.svg`), puis suivre le commentaire « LOGO » dans `connexion.html`.
 
 Compte par défaut : `admin` / `veilleuses`. Il se change dans `backend/src/main/resources/application.properties`, ou avec les variables d'environnement `ADMIN_UTILISATEUR` et `ADMIN_MOT_DE_PASSE`. À changer avant toute mise en ligne.
 
@@ -95,6 +97,12 @@ Si la formation reste sur Genially, on peut mettre sur la dernière diapo un bou
 ## Données personnelles
 
 Pour chaque point, on garde seulement le département et la date. L'e-mail, s'il est donné, est stocké à part et n'est pas relié au point : même depuis le tableau de bord, on ne peut pas savoir qui a allumé quel point.
+
+## Charte graphique
+
+Le site, le tableau de bord et la page de connexion suivent la charte d'Ensemble pour la Petite Enfance : police DM Sans, couleurs EPE 1 à 8, texte en bleu foncé (#265377) sur fond clair et en blanc sur fond bleu. Les couleurs sont regroupées en haut de `frontend/style.css` et de `backend/src/main/resources/static/admin/admin.css`.
+
+Seule la carte garde ses propres couleurs (régions pastel, points, point rouge qui s'allume), pour rester lisible.
 
 ## Crédits
 
