@@ -84,8 +84,10 @@
             <p id="cpErr" class="err" role="alert"></p>
             <label for="email" class="px">adresse e-mail <small>(facultatif)</small></label>
             <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr">
+            <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent"> <span>J’accepte de recevoir par e-mail les actions de Maisons des 1000 jours. Je peux me désinscrire à tout moment.</span></label>
+            <p id="mailErr" class="err" role="alert"></p>
             <button type="submit" class="btn btn-red px" id="submitBtn">allumer mon point</button>
-            <p class="small">Le code postal sert seulement à placer un point anonyme.</p>
+            <p class="small">Le code postal sert seulement à placer un point anonyme. Votre e-mail n’est pas relié à votre point.</p>
           </form>
         </div>
         <div class="overlay dark" id="afterScreen" hidden><a href="#carte" class="btn px">vous êtes une veilleuse ✓ voir la carte ↓</a></div>

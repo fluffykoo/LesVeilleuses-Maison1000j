@@ -5,11 +5,11 @@ Prototype du site de campagne de Maisons des 1000 jours. On regarde une vidéo d
 ## Les fichiers
 
 - `frontend/` : le site
-    - `index.html`, `style.css` : la page
-    - `app.js` : la vidéo, le formulaire et l'animation de la carte
-    - `config.js` : les réglages (mode de test et vidéo)
-    - `france-data.js` : les contours des régions et des départements
-- `backend/` : l'API en Java / Spring Boot qui enregistre les points
+  - `index.html`, `style.css` : la page
+  - `app.js` : la vidéo, le formulaire et l'animation de la carte
+  - `config.js` : les réglages (mode de test et vidéo)
+  - `france-data.js` : les contours des régions et des départements
+- `backend/` : l'API en Java / Spring Boot qui enregistre les points, et le tableau de bord de l'asso (`src/main/resources/static/admin`)
 
 ## Deux façons de tester
 
@@ -61,13 +61,40 @@ Terminal 2, le site : dans `config.js`, mettre `apiUrl: 'http://localhost:8080',
 - Le navigateur se souvient du point qu'on a allumé et affiche directement « Votre point brille en… ». Pour refaire le parcours depuis le début, utiliser une fenêtre de navigation privée.
 - Repasser en `apiUrl: null` ne supprime pas les points enregistrés : on les retrouve en remettant l'adresse du backend.
 
+## Tableau de bord de l'association
+
+Quand le backend tourne, le tableau de bord est sur http://localhost:8080/admin.
+
+Compte par défaut : `admin` / `veilleuses`. Il se change dans `backend/src/main/resources/application.properties`, ou avec les variables d'environnement `ADMIN_UTILISATEUR` et `ADMIN_MOT_DE_PASSE`. À changer avant toute mise en ligne.
+
+On y trouve :
+
+- les chiffres clés : veilleuses au total, nouvelles veilleuses sur la période (comparées à la période d'avant), départements touchés, abonnés
+- les veilleuses par jour (ou par semaine sur une longue période)
+- une carte par département et un classement par région
+- les 10 départements les plus actifs
+- la liste des abonnés, avec une recherche et un bouton pour supprimer une adresse
+- deux exports CSV : les e-mails (pour un outil d'envoi comme Brevo ou Mailchimp) et les points par jour et par département
+
+La période (7 jours, 30 jours, 90 jours ou depuis le début) se choisit en haut de la page.
+
+## Les e-mails
+
+Sur le site, l'e-mail reste facultatif. Pour qu'il soit enregistré, la personne doit cocher la case « J'accepte de recevoir par e-mail les actions de Maisons des 1000 jours ». Sans case cochée, l'e-mail n'est pas envoyé.
+
+Pour chaque abonné, on garde l'adresse, la date du consentement et la version du texte de la case (pour pouvoir prouver le consentement si besoin). Si on modifie le texte de la case, il faut changer `VERSION_CONSENTEMENT` dans `Abonne.java`.
+
+Les désinscriptions se gèrent dans l'outil d'envoi. Si quelqu'un demande à être supprimé, on le retire depuis le tableau de bord.
+
 ## La vidéo
 
 Dans `config.js`, `videoSrc` donne le chemin vers la vidéo (mp4). Si c'est vide, une petite animation de 3 secondes la remplace.
 
+Si la formation reste sur Genially, on peut mettre sur la dernière diapo un bouton qui renvoie vers `.../#fin` : la page s'ouvre directement sur le formulaire.
+
 ## Données personnelles
 
-Pour chaque point, on garde seulement le département et la date. L'e-mail, s'il est donné, est stocké à part et n'est pas relié au point.
+Pour chaque point, on garde seulement le département et la date. L'e-mail, s'il est donné, est stocké à part et n'est pas relié au point : même depuis le tableau de bord, on ne peut pas savoir qui a allumé quel point.
 
 ## Crédits
 

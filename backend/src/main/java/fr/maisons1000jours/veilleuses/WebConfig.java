@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /** Autorise le site (WordPress de l'asso ou site dédié) à appeler l'API depuis le navigateur. */
@@ -19,6 +20,14 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/api/**").allowedOrigins(origines).allowedMethods("GET", "POST");
+        // Seule l'API publique est ouverte aux autres sites ; /api/admin reste réservé au tableau de bord.
+        registry.addMapping("/api/points").allowedOrigins(origines).allowedMethods("GET", "POST");
+    }
+
+    /** /admin ouvre la page du tableau de bord. */
+    @Override
+    public void addViewControllers(ViewControllerRegistry registry) {
+        registry.addRedirectViewController("/admin", "/admin/");
+        registry.addViewController("/admin/").setViewName("forward:/admin/index.html");
     }
 }

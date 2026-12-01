@@ -51,11 +51,11 @@ const api = {
     if (!res.ok) throw new Error('stats');
     return res.json();
   },
-  async allumer(codePostal, email) {
+  async allumer(codePostal, email, consentement) {
     if (DEMO) { await wait(300); return { ok: true }; }
     const res = await fetch(API + '/api/points', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ codePostal, email: email || null }),
+      body: JSON.stringify({ codePostal, email: email || null, consentement }),
     });
     if (res.ok) return { ok: true };
     const body = await res.json().catch(() => ({}));
@@ -193,11 +193,14 @@ $('playBtn').addEventListener('click', async () => {
 });
 
 /* ---------- Formulaire et animation de la carte ---------- */
-function erreur(msg) {
-  $('cpErr').textContent = msg;
-  $('cp').setAttribute('aria-invalid', msg ? 'true' : 'false');
+function erreur(msg, champ = 'cp') {
+  // champ 'cp' : message sous le code postal ; 'email' ou 'consent' : message sous la case
+  $('cpErr').textContent = champ === 'cp' ? msg : '';
+  $('mailErr').textContent = champ === 'cp' ? '' : msg;
+  $('cp').setAttribute('aria-invalid', msg && champ === 'cp' ? 'true' : 'false');
+  $('email').setAttribute('aria-invalid', msg && champ === 'email' ? 'true' : 'false');
 }
-$('cp').addEventListener('input', () => erreur(''));
+for (const id of ['cp', 'email', 'consent']) $(id).addEventListener('input', () => erreur(''));
 
 function panneau(nom) {
   for (const p of ['panelLocked', 'panelLighting', 'panelDone']) montrer(p, p === nom);
@@ -253,11 +256,13 @@ $('form').addEventListener('submit', async (e) => {
     erreur(/^\d{5}$/.test(cp.trim()) ? 'Ce code postal n’est pas reconnu.' : 'Le code postal doit contenir 5 chiffres.');
     $('cp').focus(); return;
   }
-  if (email && !$('email').checkValidity()) { erreur('L’adresse e-mail ne semble pas valide.'); $('email').focus(); return; }
+  if (email && !$('email').checkValidity()) { erreur('L’adresse e-mail ne semble pas valide.', 'email'); $('email').focus(); return; }
+  const consentement = $('consent').checked;
+  if (email && !consentement) { erreur('Cochez la case pour recevoir nos actions, ou laissez l’e-mail vide.', 'consent'); $('consent').focus(); return; }
   const btn = $('submitBtn'); btn.disabled = true;
-  const r = await api.allumer(cp.trim(), email);
+  const r = await api.allumer(cp.trim(), consentement ? email : '', consentement);
   btn.disabled = false;
-  if (!r.ok) { erreur(r.erreur); return; }
+  if (!r.ok) { erreur(r.erreur, /e-mail|case/.test(r.erreur) ? 'email' : 'cp'); return; }
 
   if (res.outreMer) {
     map.outreMer += 1;
