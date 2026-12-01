@@ -2,6 +2,16 @@
 
 Prototype du site de campagne de Maisons des 1000 jours. On regarde une vidéo de formation, on donne son code postal, et un point s'allume sur la carte de France.
 
+## Aperçu
+
+| Page d’accueil | Site en mode nuit |
+|:---:|:---:|
+| <img src="images/s_day_top.png" alt="Page d’accueil des Veilleuses en mode jour" width="420"> | <img src="images/s_night_bot.png" alt="Carte des veilleuses en mode nuit" width="420"> |
+
+| Connexion à l’administration | Tableau de bord de l’association |
+|:---:|:---:|
+| <img src="images/login.png" alt="Page de connexion à l’administration" width="420"> | <img src="images/d_new_top.png" alt="Tableau de bord des veilleuses" width="420"> |
+
 ## Les fichiers
 
 - `frontend/` : le site
