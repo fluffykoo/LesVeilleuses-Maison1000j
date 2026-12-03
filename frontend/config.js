@@ -6,5 +6,5 @@ window.VEILLEUSES = {
 
   // Fichier de la vidéo de formation (mp4 ou webm), par ex. "video/formation.mp4"
   // Vide = animation de démonstration de 3 secondes
-  videoSrc: '',
+  videoSrc: 'medias/videodesensibilisation2.mp4',
 };
