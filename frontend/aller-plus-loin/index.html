@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinq moments avec Nina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: tendre, intime, sobre, comme un roman graphique
+   IDEA: une petite BD animée : on suit Nina pendant ses premiers mois, toujours depuis le même point de vue (le tien)
+   PICTURE: la scène illustrée, avec cartouches, bulles et téléphone qui apparaissent comme des cases qu'on lit
+   COLOUR and TYPE: rose poudré, vieux rose, lumière de lampe dorée, bleu ardoise du soir ; Cormorant Garamond + Source Sans 3
+   LAYOUT: chapitres en haut, scène 16:9, carte de question dessous, fenêtres qui s'allument */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFDF8,#141820);--ink:light-dark(#1a1a1a,#F1EFE8);--soft:light-dark(#4d4d4d,#BFC2CC);
+--card:light-dark(#fff,#1E2430);--line:light-dark(rgba(26,26,26,.22),#3b414d);
+--rose:light-dark(#C9302C,#ef716d);--lamp:#E9B93B;--slate:light-dark(#3A78C4,#8ab8f0);--ok:light-dark(#3A8A3F,#7fd1a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Helvetica Neue",Arial,"Source Sans 3",sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:"DM Sans",sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(18px,3vw,36px) max(5vw,16px);max-width:1080px;margin:0 auto}
+.kick{margin:0 0 6px;color:var(--rose);font-weight:700;font-size:15px}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:8px 0 0;color:var(--soft);max-width:62ch}
+.chap{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 12px;padding:0;list-style:none;font-size:14px}
+.chap li{padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.chap li.now{background:var(--blue);border-color:var(--ink);color:#fff}
+.chap li.done{color:var(--ink)}
+.stage{position:relative;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:10px 22px 14px 18px;overflow:hidden;background:#2a2438;box-shadow:7px 7px 0 var(--ink);isolation:isolate}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.stage>img.on{opacity:1}
+.night{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s;background:radial-gradient(circle at 50% 53%,transparent 0 3%,#0e1030d9 9%)}
+.stage.is-night .night{opacity:1}
+.glow{position:absolute;pointer-events:none;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#ffd99066,transparent 65%);opacity:0;transition:opacity 1s;animation:breathe 5s ease-in-out infinite}
+.stage.has-lamp .glow{opacity:1}
+@keyframes breathe{50%{transform:scale(1.08);filter:brightness(1.15)}}
+.dust{position:absolute;inset:0;pointer-events:none}
+.dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff4d6;opacity:0;animation:float 9s linear infinite}
+@keyframes float{10%{opacity:.7}90%{opacity:.5}to{transform:translate(18px,-90px);opacity:0}}
+.fx{position:absolute;inset:0;z-index:2}
+.cap,.say,.phone,.clock{position:absolute;animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.cap{left:3%;bottom:4%;max-width:min(58%,520px);padding:10px 14px;background:#fbf4f1f0;color:#2b2433;border-radius:4px;font:italic 500 clamp(15px,2vw,21px)/1.25 "Cormorant Garamond",Georgia,serif;box-shadow:0 6px 18px #0003}
+.say{max-width:min(40%,360px);padding:10px 15px;background:#fff;color:#2b2433;border-radius:18px;font-size:clamp(13px,1.7vw,17px);line-height:1.35;box-shadow:0 6px 18px #0003;transition:opacity .5s}
+.say::after{content:"";position:absolute;bottom:-9px;width:18px;height:14px;background:inherit;clip-path:polygon(0 0,100% 0,30% 100%)}
+.say.l::after{left:22px}.say.r::after{right:22px;clip-path:polygon(0 0,100% 0,70% 100%)}
+.say.toi{background:#f6dde3}
+.say .who{display:block;font-size:12px;font-weight:700;color:var(--rose);margin-bottom:1px}
+.say.old,.cap.old{opacity:.0}
+.phone{right:5%;top:6%;bottom:6%;aspect-ratio:9/17;max-width:38%;background:#1c1a2a;border-radius:26px;padding:10px;display:flex;flex-direction:column;box-shadow:0 14px 30px #0006}
+.phone .top{color:#fff;text-align:center;font-weight:700;font-size:clamp(11px,1.4vw,14px);padding:4px 0 8px;border-bottom:1px solid #ffffff22}
+.phone .msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:8px 2px 2px;overflow:hidden}
+.m{max-width:86%;padding:6px 10px;border-radius:14px;font-size:clamp(10px,1.3vw,14px);line-height:1.3;animation:rise .4s both}
+.m.toi{align-self:flex-end;background:#a8566a;color:#fff}
+.m.nina{align-self:flex-start;background:#ece6ef;color:#2b2433}
+.m small{display:block;font-size:.78em;opacity:.75}
+.typing{align-self:flex-start;background:#ece6ef;border-radius:14px;padding:8px 12px;display:flex;gap:4px}
+.typing.toi{align-self:flex-end;background:#a8566a}
+.typing i{width:6px;height:6px;border-radius:50%;background:#7a7090;animation:dot 1s infinite}
+.typing.toi i{background:#fff}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
+.seen{align-self:flex-end;font-size:11px;color:#ffffff88;margin-top:-3px}
+.clock{left:4%;top:7%;color:#fff;font:600 clamp(28px,6vw,60px)/1 "DM Sans",sans-serif;text-shadow:0 0 20px #f1c87877}
+.clock small{display:block;font:600 14px "Source Sans 3",sans-serif;color:#ffffffaa;margin-top:4px}
+.intro{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:clamp(18px,6vw,64px);color:#fff;background:linear-gradient(90deg,#1e1a2ee8,#1e1a2e99 60%,#1e1a2e33)}
+.intro h2{font-size:clamp(26px,4vw,44px);max-width:18ch}
+.intro p{margin:0;max-width:44ch}
+.tools{position:absolute;z-index:4;right:10px;top:10px;display:flex;gap:6px}
+.tools button{font:600 13px "Source Sans 3",sans-serif;min-height:34px;padding:4px 12px;border-radius:999px;border:0;background:#1e1a2ebb;color:#fff;cursor:pointer}
+.ask{margin-top:16px;padding:clamp(18px,3vw,28px);background:var(--card);border-radius:14px;border:1px solid var(--line)}
+.ask[hidden]{display:none}
+.ask h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:14px}
+.ask .k{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--rose)}
+.opts{display:grid;gap:10px}
+.opt,.btn{font:inherit;font-size:16px;font-weight:600;min-height:46px;padding:10px 18px;border-radius:14px;cursor:pointer;text-align:left;color:var(--ink);transition:background .2s,border-color .2s}
+.opt{border:1.5px solid var(--line);background:transparent}
+.opt:hover:not([disabled]){border-color:var(--rose)}
+.opt.pick{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.bad{border-color:var(--rose);opacity:.7;text-decoration:line-through;text-decoration-thickness:1px}
+.opt.miss{border-style:dashed;border-color:var(--ok)}
+.opt[disabled]{cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips .opt{border-radius:999px}
+.btn{font-family:"DM Sans",sans-serif;font-weight:600;border:2px solid var(--ink);border-radius:8px 16px 10px 14px;background:var(--lamp);color:#1a1a1a;text-align:center;margin-top:14px;box-shadow:4px 4px 0 var(--ink);text-decoration:none}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.fb{margin:14px 0 0;padding-left:14px;border-left:3px solid var(--ok)}
+.fb.no{border-color:var(--rose)}.fb:empty{display:none}
+.keep{margin:12px 0 0;font:italic 500 20px/1.3 "Cormorant Garamond",Georgia,serif}
+.keep:empty{display:none}
+.lights{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-top:22px}
+.lights b{font:600 20px/1 "DM Sans",sans-serif;margin-right:6px}
+.win{width:22px;height:30px;border-radius:11px 11px 2px 2px;background:var(--slate);border:2px solid var(--line);position:relative;transition:background .6s,box-shadow .6s}
+.win::after{content:"";position:absolute;left:50%;top:4px;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
+.win.on{background:var(--lamp);box-shadow:0 0 16px 3px #f1c87888}
+.recap ul{margin:6px 0 0;padding-left:20px}.recap li{margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.sos{margin-top:22px;padding:14px 18px;border-radius:12px;background:var(--card);font-size:16px}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:640px){.stage{aspect-ratio:auto;height:400px}.say{max-width:62%}.cap{max-width:80%}.phone{max-width:58%;right:4%}.chap li{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <p class="kick">Ta lumière est allumée · Aller plus loin</p>
+  <h1>Cinq moments avec Nina</h1>
+  <p>Tu fais partie de l'entourage de Nina. Elle vient d'avoir Léo. Suis ses premiers mois et choisis, à chaque moment, ce que tu remarques et ce que tu fais.</p>
+</header>
+
+<main class="band" style="padding-top:0">
+  <ol class="chap" id="chap"></ol>
+
+  <div class="stage" id="stage">
+    <img data-bg="immeuble" class="on" src="immeuble.jpg" alt="">
+    <img data-bg="canape" src="canape.jpg" alt="">
+    <img data-bg="fatigue" src="fatigue.jpg" alt="">
+    <div class="night"></div>
+    <div class="glow" id="glow"></div>
+    <div class="dust" id="dust"></div>
+    <div class="fx" id="fx" aria-live="polite"></div>
+    <div class="tools" id="tools" hidden><button id="replay">Revoir la scène</button><button id="skip">Passer</button></div>
+    <div class="intro" id="intro">
+      <h2>Derrière chaque fenêtre, il peut y avoir une Nina.</h2>
+      <p>Cinq scènes courtes, quelques choix. Environ cinq minutes.</p>
+      <button class="btn" id="start" style="align-self:flex-start">Commencer</button>
+    </div>
+  </div>
+
+  <section class="ask" id="ask" hidden aria-live="polite">
+    <p class="k" id="askK"></p>
+    <h2 id="askQ"></h2>
+    <div id="askOpts"></div>
+    <button class="btn" id="validate" hidden>Valider</button>
+    <p class="fb" id="fb"></p>
+    <p class="keep" id="keep"></p>
+    <button class="btn" id="next" hidden>Continuer</button>
+  </section>
+
+  <section class="ask recap" id="recap" hidden>
+    <p class="k">Ce que tu retiens</p>
+    <h2>Tu sais repérer. Tu sais agir.</h2>
+    <ul id="recapList"></ul>
+    <p style="margin:14px 0 0">Pour l'orienter : sa sage-femme, son médecin traitant, la PMI ou un service de psychiatrie périnatale.</p>
+    <div class="row"><a class="btn" href="../#carte" id="toMap" style="text-decoration:none">Retour à la carte</a><button class="btn alt" id="again">Rejouer</button></div>
+  </section>
+
+  <div class="lights" id="lights" aria-hidden="true"><b>Fenêtres allumées</b></div>
+
+  <p class="sos">Si une mère parle de mourir ou de disparaître : ne la laisse pas seule et appelle le <strong>3114</strong> (prévention du suicide, 24h/24, gratuit) ou le <strong>15</strong>.</p>
+  <p class="note">Prototype : les scènes sont animées à partir d'images fixes de ta vidéo. Quand tu auras les plans animés, ajoute <code>video: 'fichier.mp4'</code> à une scène pour le lire à la place.</p>
+</main>
+
+<script>
+{
+const SCENES = [
+  { tag: 'Jour 4', bg: 'canape', lamp: [62, -36], nina: 'left:48%;top:7%', toi: 'right:4%;top:40%',
+    beats: [
+      ['cap', "Quatre jours après la naissance de Léo. Tu passes voir Nina."],
+      ['nina', "Regarde-le… Je suis tellement heureuse."],
+      ['cap', "Une minute plus tard, elle fond en larmes."],
+      ['nina', "Je ne sais pas ce qui m'arrive. Tout va bien, pourtant."]],
+    q: { type: 'one', text: "Qu'en penses-tu ?", opts: [
+      { t: "C'est sûrement le baby blues. Je la rassure et je reste à l'écoute dans les semaines qui viennent.", ok: true,
+        fb: "Le baby blues touche beaucoup de mères dans les jours qui suivent l'accouchement : larmes, émotions en montagnes russes. Il passe en général en une à deux semaines. S'il dure ou s'aggrave, ce n'est plus le baby blues." },
+      { t: "Elle fait une dépression, il faut appeler les urgences.",
+        fb: "Pas encore : quelques jours après l'accouchement, ces larmes sont fréquentes et passagères. Ce qui doit alerter, c'est quand ça dure ou que ça s'aggrave." },
+      { t: "Elle est juste fatiguée, pas besoin d'en parler.",
+        fb: "La fatigue joue, mais faire comme si de rien n'était la laisse seule avec ses émotions. Rassure-la, et garde un œil sur la suite." }] },
+    keep: "Le baby blues dure quelques jours. Au-delà de deux semaines, on s'inquiète." },
+
+  { tag: '3 semaines', bg: 'immeuble',
+    beats: [
+      ['cap', "Trois semaines plus tard. Tu prends des nouvelles."],
+      ['phone', 'Nina'],
+      ['toi-m', "Coucou ! Je peux passer dimanche ?", 'lun. 18:04'],
+      ['seen'],
+      ['toi-m', "Tu tiens le coup ? Je pense à toi.", 'mer. 12:30'],
+      ['seen'],
+      ['toi-m', "Nina ?", 'ven. 20:15'],
+      ['seen'],
+      ['cap', "Pas de réponse. Elle a aussi annulé le repas de famille."]],
+    q: { type: 'one', text: "Que fais-tu ?", opts: [
+      { t: "Je lui laisse de l'espace. Elle reviendra vers moi quand elle ira mieux.",
+        fb: "Le repli sur soi est un des signes de la dépression post-partum : elle ne reviendra peut-être pas d'elle-même. C'est souvent à l'entourage de faire le premier pas." },
+      { t: "Je lui propose de passer une heure avec un repas, sans pression, et j'y vais.", ok: true,
+        fb: "Une présence simple et concrète, sans reproche. Tu lui montres qu'elle n'est pas seule, sans rien lui demander." },
+      { t: "Je lui écris : « Tu pourrais au moins répondre ! »",
+        fb: "Elle se sent sans doute déjà coupable. Un reproche risque de l'isoler encore plus." }] },
+    keep: "Quand elle s'isole, c'est à nous d'aller vers elle." },
+
+  { tag: '5 semaines', bg: 'fatigue', lamp: [70, -36], nina: 'left:5%;top:8%', toi: 'left:5%;top:44%',
+    beats: [
+      ['cap', "Tu passes avec un plat. Nina t'ouvre, Léo dans les bras."],
+      ['toi', "Ça va, toi ?"],
+      ['nina', "Oui oui, ça va. On s'organise."],
+      ['cap', "Elle sourit. Mais son café a refroidi, le linge s'entasse, et elle a l'air ailleurs."]],
+    q: { type: 'one', text: "Que lui dis-tu ?", opts: [
+      { t: "« Profite, ça passe tellement vite ! »",
+        fb: "C'est gentil, mais elle entend qu'elle devrait être heureuse. Elle sourit et se ferme un peu plus." },
+      { t: "« Tu as l'air épuisée. Et toi, comment tu te sens, vraiment ? »", ok: true,
+        fb: "Tu parles d'elle, pas seulement du bébé. Tu lui donnes la permission de dire que ça ne va pas." },
+      { t: "Rien. Je ne veux pas la mettre mal à l'aise.",
+        fb: "Le silence la laisse seule avec ce qu'elle ressent. Une question simple et sincère peut tout changer." }] },
+    keep: "Demande comment elle va, elle, pas seulement le bébé." },
+
+  { tag: '2 mois', bg: 'immeuble', night: true,
+    beats: [
+      ['clock', '03:12', 'deux mois après la naissance'],
+      ['cap', "En pleine nuit, Nina t'écrit."],
+      ['phone', 'Nina'],
+      ['nina-m', "Léo dort enfin. Moi je n'y arrive pas, même quand il dort.", '03:12'],
+      ['nina-m', "Je suis une mauvaise mère. Une vraie mère saurait faire.", '03:14'],
+      ['nina-m', "Il mérite mieux que moi.", '03:15'],
+      ['cap', "Tu lis ses messages le lendemain matin."]],
+    q: { type: 'many', text: "Qu'est-ce qui t'inquiète ? Coche tous les signes d'alerte.", opts: [
+      { t: "Elle ne dort pas, même quand Léo dort", ok: true },
+      { t: "Elle se dit « mauvaise mère »", ok: true },
+      { t: "« Il mérite mieux que moi »", ok: true },
+      { t: "Léo se réveille la nuit" },
+      { t: "Elle t'écrit en pleine nuit" }],
+      fb: "Trois signes d'alerte : l'insomnie même quand le bébé dort, la dévalorisation, et une phrase comme « il mérite mieux que moi », qui peut cacher l'envie de disparaître. Les réveils de Léo sont normaux. Et qu'elle t'écrive est plutôt une bonne nouvelle : elle te fait confiance." },
+    keep: "Insomnie, culpabilité, envie de disparaître : on agit vite." },
+
+  { tag: 'Le lendemain', bg: 'fatigue', nina: 'left:5%;top:8%', toi: 'left:5%;top:44%', dim: true,
+    beats: [
+      ['cap', "Tu l'appelles tout de suite. Au téléphone, elle pleure."],
+      ['nina', "Parfois je me dis qu'il serait mieux sans moi."]],
+    q: { type: 'one', text: "Que fais-tu ?", opts: [
+      { t: "Je change de sujet pour ne pas lui donner de mauvaises idées.",
+        fb: "Parler du suicide ne pousse pas à passer à l'acte. Au contraire : poser la question soulage, et ouvre la porte à l'aide." },
+      { t: "Je lui demande directement si elle pense à mourir, je reste avec elle et j'appelle le 3114 ou le 15.", ok: true,
+        fb: "C'est le bon réflexe : poser la question clairement, ne pas la laisser seule, et appeler. Le 3114 (24h/24, gratuit) pour être conseillé, le 15 en cas de danger immédiat." },
+      { t: "Je lui dis qu'elle n'a pas le droit de penser ça, avec un bébé.",
+        fb: "Elle se sent déjà coupable. La culpabiliser l'éloigne de l'aide. Ce qu'elle traverse est une maladie, pas une faute." }] },
+    keep: "Si elle parle de mourir : on pose la question, on reste, on appelle le 3114 ou le 15." },
+
+  { tag: 'Deux mois plus tard', bg: 'canape', lamp: [62, -36], nina: 'left:48%;top:7%', end: true,
+    beats: [
+      ['cap', "Deux mois plus tard."],
+      ['nina', "Merci d'avoir insisté. Je suis suivie maintenant. Ça va mieux, petit à petit."],
+      ['cap', "La dépression post-partum se soigne. Souvent, tout commence par quelqu'un qui remarque."]] }
+];
+
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), fx = $('#fx'), ask = $('#ask'), glow = $('#glow');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur = 0, run = 0, wins = [], lit = 0;
+
+$('#chap').innerHTML = SCENES.map(s => '<li>' + esc(s.tag) + '</li>').join('');
+$('#lights').insertAdjacentHTML('beforeend', SCENES.filter(s => s.q).map(() => '<span class="win"></span>').join(''));
+wins = [...document.querySelectorAll('.win')];
+$('#dust').innerHTML = Array.from({ length: 14 }, (_, i) => '<i style="left:' + (8 + i * 6.3) % 96 + '%;top:' + (30 + (i * 37) % 60) + '%;animation-delay:' + (i * 0.7) + 's"></i>').join('');
+
+function light() { if (lit < wins.length) wins[lit++].classList.add('on'); }
+function wait(ms) { return new Promise(r => setTimeout(r, reduce ? Math.min(ms, 400) : ms)); }
+function readTime(txt) { return 1300 + txt.length * 45; }
+
+function setScene(s) {
+  document.querySelectorAll('.stage>img').forEach(i => i.classList.toggle('on', i.dataset.bg === s.bg));
+  stage.classList.toggle('is-night', !!s.night);
+  stage.classList.toggle('has-lamp', !!s.lamp);
+  if (s.lamp) { glow.style.left = s.lamp[0] + '%'; glow.style.top = s.lamp[1] + '%'; }
+  document.querySelectorAll('.stage>img').forEach(i => i.style.filter = s.dim ? 'brightness(.72) saturate(.85)' : '');
+  document.querySelectorAll('#chap li').forEach((li, i) => { li.className = i === cur ? 'now' : i < cur ? 'done' : ''; });
+  fx.innerHTML = '';
+}
+
+function add(html) { fx.insertAdjacentHTML('beforeend', html); return fx.lastElementChild; }
+function fadeOld(cls) { fx.querySelectorAll(cls).forEach(e => e.classList.add('old')); }
+
+async function beat(b, s, id, fast) {
+  const [k, a, c] = b, alive = () => id === run;
+  if (k === 'cap') { fadeOld('.cap'); add('<p class="cap">' + esc(a) + '</p>'); if (!fast) await wait(readTime(a)); }
+  else if (k === 'nina' || k === 'toi') {
+    fadeOld('.say');
+    const pos = k === 'nina' ? s.nina : s.toi, side = /right/.test(pos) ? 'r' : 'l';
+    add('<p class="say ' + side + (k === 'toi' ? ' toi' : '') + '" style="' + pos + '"><span class="who">' + (k === 'nina' ? 'Nina' : 'Toi') + '</span>' + esc(a) + '</p>');
+    if (!fast) await wait(readTime(a));
+  }
+  else if (k === 'phone') { add('<div class="phone"><div class="top">' + esc(a) + '</div><div class="msgs"></div></div>'); if (!fast) await wait(700); }
+  else if (k === 'toi-m' || k === 'nina-m') {
+    const box = fx.querySelector('.phone .msgs'), who = k === 'toi-m' ? 'toi' : 'nina';
+    if (!fast) { box.insertAdjacentHTML('beforeend', '<div class="typing ' + who + '"><i></i><i></i><i></i></div>'); await wait(900); if (!alive()) return; box.querySelector('.typing')?.remove(); }
+    box.insertAdjacentHTML('beforeend', '<div class="m ' + who + '"><small>' + esc(c) + '</small>' + esc(a) + '</div>');
+    if (!fast) await wait(readTime(a) * .8);
+  }
+  else if (k === 'seen') { fx.querySelector('.phone .msgs').insertAdjacentHTML('beforeend', '<div class="seen">Vu</div>'); if (!fast) await wait(900); }
+  else if (k === 'clock') { add('<div class="clock">' + esc(a) + '<small>' + esc(c) + '</small></div>'); if (!fast) await wait(1600); }
+}
+
+async function play(fast) {
+  const s = SCENES[cur], id = ++run;
+  ask.hidden = true; $('#recap').hidden = true;
+  setScene(s); $('#tools').hidden = false;
+  await wait(fast ? 0 : 600);
+  for (const b of s.beats) { if (id !== run) return; await beat(b, s, id, fast); }
+  if (id !== run) return;
+  if (!fast) await wait(500);
+  if (id !== run) return;
+  $('#tools').hidden = true;
+  if (s.q) openAsk(s); else if (s.end) { await wait(fast ? 0 : 1800); if (id === run) openRecap(); }
+}
+
+function openAsk(s) {
+  const q = s.q;
+  ask.hidden = false;
+  $('#askK').textContent = s.tag;
+  $('#askQ').textContent = q.text;
+  $('#fb').textContent = ''; $('#fb').className = 'fb'; $('#keep').textContent = '';
+  $('#next').hidden = true; $('#validate').hidden = q.type !== 'many';
+  $('#askOpts').className = q.type === 'many' ? 'chips' : 'opts';
+  $('#askOpts').innerHTML = q.opts.map((o, i) => '<button class="opt" data-i="' + i + '"' + (q.type === 'many' ? ' aria-pressed="false"' : '') + '>' + esc(o.t) + '</button>').join('');
+  ask.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+}
+
+function done(s) {
+  $('#keep').textContent = s.keep; light();
+  $('#next').hidden = false; $('#next').textContent = 'Continuer';
+  $('#next').focus({ preventScroll: true });
+}
+
+$('#askOpts').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const s = SCENES[cur], o = s.q.opts[+b.dataset.i];
+  if (s.q.type === 'many') { const on = b.classList.toggle('pick'); b.setAttribute('aria-pressed', on); return; }
+  b.classList.add(o.ok ? 'good' : 'bad'); b.disabled = true;
+  $('#fb').textContent = (o.ok ? 'Oui. ' : 'Pas tout à fait. ') + o.fb;
+  $('#fb').className = 'fb' + (o.ok ? '' : ' no');
+  if (o.ok) { $('#askOpts').querySelectorAll('button').forEach(x => x.disabled = true); done(s); }
+});
+
+$('#validate').addEventListener('click', () => {
+  const s = SCENES[cur]; let right = true;
+  $('#askOpts').querySelectorAll('button').forEach(b => {
+    const o = s.q.opts[+b.dataset.i], picked = b.classList.contains('pick');
+    if (o.ok && picked) b.classList.add('good');
+    else if (o.ok) { b.classList.add('miss'); right = false; }
+    else if (picked) { b.classList.add('bad'); right = false; }
+    b.classList.remove('pick'); b.disabled = true;
+  });
+  $('#validate').hidden = true;
+  $('#fb').textContent = (right ? 'Bien vu. ' : 'Les signes en vert sont ceux qui doivent alerter. ') + s.q.fb;
+  $('#fb').className = 'fb' + (right ? '' : ' no');
+  done(s);
+});
+
+$('#next').addEventListener('click', () => { cur++; play(false); stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); });
+
+function openRecap() {
+  $('#recapList').innerHTML = SCENES.filter(s => s.keep).map(s => '<li>' + esc(s.keep) + '</li>').join('');
+  $('#recap').hidden = false;
+  $('#recap').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+}
+
+$('#start').addEventListener('click', () => { $('#intro').remove(); cur = 0; play(false); });
+$('#replay').addEventListener('click', () => play(false));
+$('#skip').addEventListener('click', () => play(true));
+$('#again').addEventListener('click', () => { cur = 0; lit = 0; wins.forEach(w => w.classList.remove('on')); play(false); stage.scrollIntoView({ block: 'nearest' }); });
+// Sur ton site : remplace href="#carte" par l'ancre de ta section carte.
+}
+</script>
+</body>
+</html>
