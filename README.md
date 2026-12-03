@@ -29,7 +29,7 @@ Après chaque changement dans `config.js`, recharger la page avec **Cmd+Shift+R*
 
 ### Option 1 : mode démo
 
-Rien d'autre à installer. Dans `config.js`, mettre `apiUrl: null,`, puis lancer un serveur local dans `frontend` :
+Rien d'autre à installer. Dans `frontend/config.js`, mettre `apiUrl: null,`, puis lancer un serveur local dans `frontend` :
 
 ```bash
 cd frontend
@@ -53,7 +53,7 @@ Quand on voit `Started VeilleusesApplication`, le serveur tourne sur le port 808
 
 Pour vérifier que l'API répond : http://localhost:8080/api/points doit afficher quelque chose comme `{"departements":{},"outreMer":0,"total":0}`.
 
-Terminal 2, le site : dans `config.js`, mettre `apiUrl: 'http://localhost:8080',`, puis lancer le serveur du site comme dans l'option 1 et ouvrir http://localhost:5500.
+Terminal 2, le site : dans `frontend/config.js`, mettre `apiUrl: 'http://localhost:8080',`, puis lancer le serveur du site comme dans l'option 1 et ouvrir http://localhost:5500.
 
 À savoir :
 
