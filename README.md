@@ -38,6 +38,12 @@ python3 -m http.server 5500
 
 et ouvrir http://localhost:5500. L'extension Live Server de VS Code marche aussi. Python sert juste à lancer ce petit serveur, le site lui-même est en HTML / CSS / JavaScript.
 
+### Publier le site sur GitHub Pages
+
+Le workflow `.github/workflows/pages.yml` publie automatiquement le contenu de `frontend/` sur GitHub Pages à chaque push sur `main`. Pour l’activer, dans le dépôt GitHub, ouvrir **Settings → Pages**, puis choisir **GitHub Actions** comme source de publication. L’adresse du site apparaît ensuite dans ce même écran et dans le workflow terminé.
+
+Le site est publié en mode démo (`apiUrl: null`) : les points affichés ne sont pas enregistrés.
+
 ### Option 2 : avec le backend
 
 Il faut Java 21 ou plus et Maven. On utilise deux terminaux.
