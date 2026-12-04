@@ -115,7 +115,6 @@ function dessinerCarte() {
     });
   });
   map.hl = el('path', { class: 'hl', d: 'M0 0' }, relief);
-  el('path', { class: 'deps', d: Object.values(F.deps).map((d) => d.d).join('') }, relief);
   map.dots = el('g', { class: 'dots' }, map.zoom);
   map.meHalo = el('circle', { class: 'me-halo', r: 6, opacity: 0 }, map.zoom);
   map.me = el('circle', { class: 'me', r: 6, opacity: 0 }, map.zoom);
@@ -160,6 +159,7 @@ function afficherInfosRegion(index) {
   map.regionInfoIndex = index;
   map.svg.querySelectorAll('.reg').forEach((path, i) => path.classList.toggle('selected', i === index));
   zoomSur(index);
+  $('regionLabel').textContent = F.regions[index].nom; $('regionLabel').classList.add('on');
   majInfosRegion();
 }
 
@@ -168,6 +168,7 @@ function effacerInfosRegion() {
   map.regionInfoIndex = null;
   map.svg.querySelectorAll('.reg.selected').forEach((path) => path.classList.remove('selected'));
   dezoom();
+  $('regionLabel').classList.remove('on');
   $('regionInfo').hidden = true;
 }
 
@@ -331,13 +332,15 @@ $('form').addEventListener('submit', async (e) => {
   majCompteur();
   montrer('endScreen', false); montrer('afterScreen', true);
   await animerMonPoint();
+  $('mapReplayBtn').hidden = false;
 });
 
-$('restartBtn').addEventListener('click', async () => {
-  if (DEMO) { // démo : on remet tout à zéro
-    location.hash = ''; location.reload(); return;
-  }
-  animerMonPoint(); // rejouer l’animation sans modifier le thème du site
+$('mapReplayBtn').addEventListener('click', async (event) => {
+  const btn = event.currentTarget;
+  if (!monPoint || btn.disabled) return;
+  btn.disabled = true;
+  try { await animerMonPoint(); }
+  finally { btn.disabled = false; }
 });
 
 /* ---------- Partage ---------- */
@@ -358,6 +361,34 @@ function preparerPartage(bloc) {
   const texte = PARTAGE[bloc.dataset.share] || PARTAGE.invitation;
   const message = `${texte} ${url}`;
   const e = encodeURIComponent;
+  const options = bloc.querySelector('.share-buttons');
+  options.id = `share-options-${bloc.dataset.share}`;
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'share-btn share-toggle';
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', 'm8.6 10.5 6.8-4m-6.8 7 6.8 4');
+  icon.appendChild(path);
+  for (const [cx, cy] of [[6, 12], [18, 5], [18, 19]]) {
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', cx);
+    circle.setAttribute('cy', cy);
+    circle.setAttribute('r', 2.5);
+    icon.appendChild(circle);
+  }
+  toggle.append(icon, document.createTextNode('Partager'));
+  toggle.setAttribute('aria-controls', options.id);
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.addEventListener('click', () => {
+    options.hidden = !options.hidden;
+    toggle.setAttribute('aria-expanded', String(!options.hidden));
+    toggle.lastChild.textContent = options.hidden ? 'Partager' : 'Fermer';
+  });
+  options.hidden = true;
+  bloc.insertBefore(toggle, options);
   const liens = {
     whatsapp: `https://wa.me/?text=${e(message)}`,
     sms: `sms:?&body=${e(message)}`,
@@ -367,6 +398,25 @@ function preparerPartage(bloc) {
   };
   const surMobile = matchMedia('(pointer: coarse)').matches;
   const retour = bloc.querySelector('.share-feedback');
+  const instagram = document.createElement('a');
+  instagram.className = 'share-btn';
+  instagram.href = 'https://www.instagram.com/';
+  instagram.target = '_blank';
+  instagram.rel = 'noopener';
+  instagram.setAttribute('aria-label', 'Copier le message puis ouvrir Instagram');
+  instagram.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1"/></svg><span>Instagram</span>';
+  instagram.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(message); retour.textContent = 'Message copié ! Collez-le dans Instagram.'; }
+    catch (_) { retour.textContent = `Copiez ce message pour Instagram : ${message}`; }
+  });
+  const x = document.createElement('a');
+  x.className = 'share-btn';
+  x.href = `https://twitter.com/intent/tweet?text=${e(texte)}&url=${e(url)}`;
+  x.target = '_blank';
+  x.rel = 'noopener';
+  x.setAttribute('aria-label', 'Partager sur X');
+  x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.8l11.2 18h-4.8L4 3Zm1.4 0L19 21m1-18L5 21"/></svg><span>X</span>';
+  options.append(instagram, x);
   bloc.querySelectorAll('[data-share-via]').forEach((btn) => {
     const via = btn.dataset.shareVia;
     if (liens[via]) btn.href = liens[via];
@@ -388,8 +438,6 @@ document.querySelectorAll('[data-share]').forEach(preparerPartage);
 
 /* ---------- Démarrage ---------- */
 $('year').textContent = new Date().getFullYear();
-if (!DEMO) $('restartBtn').textContent = 'Revoir l’animation';
-else $('restartBtn').textContent = 'Recommencer la démo';
 dessinerCarte();
 // Retour depuis Genially (bouton « J’ai terminé » de la dernière diapo → …/#fin)
 if (location.hash === '#fin') { finDeVideo(); $('video').scrollIntoView(); }
@@ -402,6 +450,7 @@ api.stats().then((s) => {
   try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (_) {}
   if (saved && !DEMO) {
     monPoint = saved;
+    $('mapReplayBtn').hidden = false;
     if (!saved.outreMer) for (const c of [map.me, map.meHalo]) { c.setAttribute('cx', saved.x); c.setAttribute('cy', saved.y); c.setAttribute('opacity', c === map.me ? 1 : 0.45); }
     map.meHalo.classList.add('pulse');
     $('doneText').textContent = saved.outreMer ? 'Votre point brille en Outre-mer.' : `Votre point brille en ${F.regions[saved.region].nom}.`;

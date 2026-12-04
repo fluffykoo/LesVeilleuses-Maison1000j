@@ -130,25 +130,30 @@ h1{margin:0;font-weight:700;font-size:clamp(44px,6vw,88px);line-height:1.02;lett
 .map-head .red{font-weight:600}
 .map-grid{display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:center}
 .map-card{
-  --mapcard:#141B2D;--r0:#22304A;--r1:#283655;--r2:#1F2B44;--r3:#2B3A5C;--r4:#243250;
+  --mapcard:#141B2D;--r0:#2D3D59;--r1:#344563;--r2:#2B3954;--r3:#394968;--r4:#30405C;
   --regline:rgba(255,255,255,.2);--depline:rgba(255,255,255,.16);--dot:#F1C878;
   flex:1.4 1 520px;max-width:700px;position:relative;border:2px solid #fff;border-radius:12px 26px 16px 22px;background:var(--mapcard);box-shadow:7px 7px 0 #090E1D;overflow:hidden;padding:18px
 }
 .map{width:100%;height:auto;display:block;overflow:hidden}
 .map path{vector-effect:non-scaling-stroke}
-.map .reg{stroke:var(--regline);stroke-width:2;stroke-linejoin:round;cursor:pointer;outline:none;transition:fill .2s,stroke .2s,stroke-width .2s}
+.map .reg{stroke:transparent;stroke-width:2;stroke-linejoin:round;cursor:pointer;outline:none;transition:fill .2s,stroke .2s,stroke-width .2s}
 .map .reg:hover,.map .reg:focus-visible,.map .reg.selected{stroke:#F1C878;stroke-width:3.5}
 .map .r0{fill:var(--r0)}.map .r1{fill:var(--r1)}.map .r2{fill:var(--r2)}.map .r3{fill:var(--r3)}.map .r4{fill:var(--r4)}
 .map .hl{fill:var(--carte-peche);fill-opacity:.16;stroke:var(--carte-point);stroke-width:2.5;opacity:0;transition:opacity .6s}
 .map .hl.on{opacity:1}
-.map .deps{fill:none;stroke:var(--depline);stroke-width:.8}
 .map .dots circle{fill:var(--dot);transition:fill .6s}
 .map .dots{filter:url(#glow)}
 .map .zoom{transform-origin:0 0;transition:transform 1.5s cubic-bezier(.65,0,.25,1)}
 .map .me{fill:var(--carte-point);stroke:#fff;stroke-width:2}
-.map .me-halo{fill:var(--carte-point);opacity:.45}
+.map .me-halo{fill:var(--carte-point)}
 .region-label{position:absolute;left:18px;top:16px;margin:0;padding:6px 14px;border:2px solid #1a1a1a;border-radius:6px 12px 8px 10px;background:var(--carte-peche);color:#1a1a1a;font-size:17px;font-weight:600;opacity:0;transition:opacity .5s;pointer-events:none}
 .region-label.on{opacity:1}
+.map-replay{position:absolute;left:16px;bottom:16px;display:grid;place-items:center;width:44px;height:44px;padding:10px;border:1.5px solid var(--epe1);border-radius:50%;background:#fff;color:var(--epe1);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .15s,background .15s}
+.map-replay[hidden]{display:none}
+.map-replay:hover{transform:rotate(-25deg);background:var(--epe6)}
+.map-replay:focus-visible{outline:3px solid var(--carte-point);outline-offset:3px}
+.map-replay:disabled{cursor:wait;opacity:.65}
+.map-replay svg{width:24px;height:24px;fill:currentColor}
 .side{flex:1 1 340px;max-width:420px;display:flex;flex-direction:column;gap:26px}
 .panel{display:flex;flex-direction:column;gap:14px;padding:30px}
 .panel p{margin:0}
@@ -192,10 +197,12 @@ h1{margin:0;font-weight:700;font-size:clamp(44px,6vw,88px);line-height:1.02;lett
 .share{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1.5px dashed var(--epe5)}
 .share-title{margin:0;font-size:18px;font-weight:700}
 .share-text{margin:0;font-size:15px}
-.share-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.share-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.share-buttons[hidden]{display:none}
 .share-btn{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:600 14px var(--font);text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
 .share-btn:hover{background:var(--epe8);color:var(--epe1);transform:translateY(-1px)}
 .share-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.share-toggle{align-self:center}
 .share-btn[data-share-via="natif"]{background:var(--btn-bg);color:var(--btn-txt);border-color:var(--btn-bg)}
 .share-feedback{margin:0;min-height:20px;font-size:14px;font-weight:600}
 .share-feedback:empty{min-height:0}
