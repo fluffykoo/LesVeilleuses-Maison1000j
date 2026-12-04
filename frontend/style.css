@@ -7,25 +7,20 @@
   --epe5:#8FBDC1;--epe6:#E8F8FA;--epe7:#E3EFF0;--epe8:#D7F0D2;
   --erreur:#B3261E;
   --font:"DM Sans",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
-  /* Couleurs propres à la carte (inchangées) */
-  --carte-point:#C9302C;--carte-peche:#F7B98F;
+  --carte-point:#F1C878;--carte-peche:#F1C878;
 }
 body.day{
   --bg:#FFFFFF;--ink:var(--epe1);--mut:var(--epe1);--card:#FFFFFF;--sec:var(--epe6);
   --ombre:var(--epe5);--ombre-btn:var(--epe4);--hl:var(--epe4);--trait:var(--epe3);
   --btn-bg:var(--epe1);--btn-txt:#FFFFFF;
   --house:#FFFFFF;--win:var(--epe6);--lamp:var(--epe7);--halo:0;--stars:0;--star:#FFFFFF;--glow:var(--epe6);
-  --wb1:var(--epe7);--wb2:var(--epe8);--wb3:var(--epe6);
-  /* carte, version jour */
-  --mapcard:#FFFFFF;--r0:#F6E2A8;--r1:#F3CFE3;--r2:#CFE0F3;--r3:#D3E8CF;--r4:#F7DCC0;--regline:#FFFDF8;--depline:rgba(26,26,26,.18);--dot:#1a1a1a}
+  --wb1:var(--epe7);--wb2:var(--epe8);--wb3:var(--epe6)}
 body.night{
   --bg:#10172F;--ink:#FFFFFF;--mut:#FFFFFF;--card:#1A2748;--sec:#10172F;
   --ombre:#173A57;--ombre-btn:var(--epe4);--hl:var(--epe2);--trait:var(--epe5);
   --btn-bg:#FFFFFF;--btn-txt:var(--epe1);
   --house:var(--epe2);--win:var(--epe8);--lamp:var(--epe6);--halo:.45;--stars:1;--star:#FFFFFF;--glow:var(--epe6);
-  --wb1:#2E6286;--wb2:#2C6A7E;--wb3:#336B8C;
-  /* carte, version nuit (inchangée) */
-  --mapcard:#1E2430;--r0:#22304A;--r1:#283655;--r2:#1F2B44;--r3:#2B3A5C;--r4:#243250;--regline:#141820;--depline:rgba(255,255,255,.12);--dot:#E9B93B}
+  --wb1:#2E6286;--wb2:#2C6A7E;--wb3:#336B8C}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -127,23 +122,27 @@ h1{margin:0;font-weight:700;font-size:clamp(44px,6vw,88px);line-height:1.02;lett
 .tile p{margin:0}
 .chev{display:block;margin:64px auto 0;width:max-content;font-size:28px;font-weight:300;letter-spacing:.35em;color:var(--ink);text-decoration:none}
 
-/* Carte — ses couleurs ne suivent pas la charte (choix volontaire) */
-.map-section{background:var(--sec);padding:110px 0 120px;transition:background .6s}
+/* La carte seule reste en mode nuit, quel que soit le thème du site. */
+.map-section{background:var(--sec);padding:110px 0 120px}
 .map-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:44px}
 .map-head h2{margin:0}
 .map-head p{margin:0}
 .map-head .red{font-weight:600}
 .map-grid{display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:center}
-.map-card{flex:1.4 1 520px;max-width:700px;position:relative;border:2px solid var(--ink);border-radius:12px 26px 16px 22px;background:var(--mapcard);box-shadow:7px 7px 0 var(--ombre);overflow:hidden;padding:18px;transition:background .6s}
+.map-card{
+  --mapcard:#141B2D;--r0:#22304A;--r1:#283655;--r2:#1F2B44;--r3:#2B3A5C;--r4:#243250;
+  --regline:rgba(255,255,255,.2);--depline:rgba(255,255,255,.16);--dot:#F1C878;
+  flex:1.4 1 520px;max-width:700px;position:relative;border:2px solid #fff;border-radius:12px 26px 16px 22px;background:var(--mapcard);box-shadow:7px 7px 0 #090E1D;overflow:hidden;padding:18px
+}
 .map{width:100%;height:auto;display:block;overflow:hidden}
 .map path{vector-effect:non-scaling-stroke}
 .map .reg{stroke:var(--regline);stroke-width:2;stroke-linejoin:round;transition:fill .6s}
 .map .r0{fill:var(--r0)}.map .r1{fill:var(--r1)}.map .r2{fill:var(--r2)}.map .r3{fill:var(--r3)}.map .r4{fill:var(--r4)}
-.map .hl{fill:var(--carte-peche);stroke:var(--carte-point);stroke-width:2.5;opacity:0;transition:opacity .6s}
+.map .hl{fill:var(--carte-peche);fill-opacity:.16;stroke:var(--carte-point);stroke-width:2.5;opacity:0;transition:opacity .6s}
 .map .hl.on{opacity:1}
 .map .deps{fill:none;stroke:var(--depline);stroke-width:.8}
 .map .dots circle{fill:var(--dot);transition:fill .6s}
-body.night .map .dots{filter:url(#glow)}
+.map .dots{filter:url(#glow)}
 .map .zoom{transform-origin:0 0;transition:transform 1.5s cubic-bezier(.65,0,.25,1)}
 .map .me{fill:var(--carte-point);stroke:#fff;stroke-width:2}
 .map .me-halo{fill:var(--carte-point);opacity:.45}

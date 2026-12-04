@@ -146,7 +146,7 @@ function setNuit(on) {
   const b = $('lampBtn');
   b.setAttribute('aria-pressed', String(on));
   b.textContent = on ? 'Éteindre ✕' : 'Click me ↙';
-  $('caption').textContent = on ? 'La veilleuse est allumée. La France brille.' : 'Allume la veilleuse pour voir la carte la nuit';
+  $('caption').textContent = on ? 'La veilleuse est allumée. La France brille.' : 'Allume la veilleuse pour faire briller la maison';
 }
 $('lampBtn').addEventListener('click', () => setNuit(!document.body.classList.contains('night')));
 (() => { // petites étoiles du mode nuit
@@ -237,7 +237,6 @@ async function animerMonPoint() {
     map.hl.classList.remove('on'); $('regionLabel').classList.remove('on');
     for (const c of [map.me, map.meHalo]) c.setAttribute('r', 6);
   }
-  setNuit(true);
   map.dots.classList.add('twinkle');
   await wait(1400);
   // 4. confirmation
@@ -283,7 +282,7 @@ $('restartBtn').addEventListener('click', async () => {
   if (DEMO) { // démo : on remet tout à zéro
     location.hash = ''; location.reload(); return;
   }
-  setNuit(false); await wait(400); animerMonPoint(); // site réel : on rejoue seulement l'animation
+  animerMonPoint(); // rejouer l’animation sans modifier le thème du site
 });
 
 /* ---------- Démarrage ---------- */
