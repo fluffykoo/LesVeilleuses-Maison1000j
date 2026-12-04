@@ -44,6 +44,17 @@ Le workflow `.github/workflows/pages.yml` publie automatiquement le contenu de `
 
 Le site est publié en mode démo (`apiUrl: null`) : les points affichés ne sont pas enregistrés.
 
+### Tableau de bord en mode démo
+
+Le tableau de bord utilise normalement les données du backend. Pour l’ouvrir avec des données fictives cohérentes avec la carte de démonstration, lancer le backend avec le profil `demo` :
+
+```bash
+cd backend
+mvn spring-boot:run -Dspring-boot.run.profiles=demo
+```
+
+Ouvrir http://localhost:8080/admin et se connecter avec `admin` / `veilleuses`. Ce profil utilise une base H2 en mémoire séparée, détruite à l’arrêt du serveur. Il crée les mêmes nombres de points par département que la carte démo, 9 points d’Outre-mer et 12 abonnés fictifs (`.test`). Aucune donnée n’est ajoutée à la base locale habituelle ni à la base de production.
+
 ### Option 2 : avec le backend
 
 Il faut Java 21 ou plus et Maven. On utilise deux terminaux.

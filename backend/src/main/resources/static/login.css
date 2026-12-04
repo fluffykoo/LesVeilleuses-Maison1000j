@@ -2,10 +2,10 @@
   color-scheme:light;
   --bg:#FBF8F2;--card:#FFFDF8;--ink:#1a1a1a;--mut:#5a5a5a;
   --line:#E6E0D5;--yellow:#E9B93B;--red:#C9302C;--pink:#D65FA8;
-  --px:"Pixelify Sans","Courier New",monospace;
+  --px:"DM Sans",sans-serif;
 }
 *{box-sizing:border-box}
-body{min-width:320px;min-height:100vh;margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+body{min-width:320px;min-height:100vh;margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;line-height:1.55}
 a{color:inherit}
 :focus-visible{outline:3px solid #3A78C4;outline-offset:3px}
 [hidden]{display:none!important}
@@ -36,9 +36,9 @@ h1{margin:0;text-align:center;font-size:clamp(28px,7vw,36px);font-weight:400;lin
 .notice.success{border-color:#B8D5B4;background:#F1F8EF;color:#2E6B31}
 .login-form{display:flex;flex-direction:column;gap:8px}
 .login-form label{margin-top:5px;font-size:14px;font-weight:600}
-.login-form input:not([type=hidden]){width:100%;min-height:48px;padding:0 13px;border:2px solid var(--ink);border-radius:7px 12px 9px 11px;background:#fff;color:var(--ink);font:16px "Helvetica Neue",Arial,sans-serif}
+.login-form input:not([type=hidden]){width:100%;min-height:48px;padding:0 13px;border:2px solid var(--ink);border-radius:7px 12px 9px 11px;background:#fff;color:var(--ink);font:16px "DM Sans",Arial,sans-serif}
 .login-form input:not([type=hidden]):focus{outline:3px solid #3A78C4;outline-offset:2px}
-.submit{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;margin-top:12px;padding:8px 14px;border:2px solid var(--ink);border-radius:8px 15px 10px 13px;background:var(--yellow);color:var(--ink);font:600 16px "Helvetica Neue",Arial,sans-serif;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.submit{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;margin-top:12px;padding:8px 14px;border:2px solid var(--ink);border-radius:8px 15px 10px 13px;background:var(--yellow);color:var(--ink);font:600 16px "DM Sans",Arial,sans-serif;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
 .submit:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .submit:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
 .privacy{margin:20px 0 0;color:var(--mut);font-size:12px;text-align:center}
