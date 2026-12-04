@@ -141,12 +141,11 @@ h1{margin:0;font-weight:700;font-size:clamp(44px,6vw,88px);line-height:1.02;lett
 .map .r0{fill:var(--r0)}.map .r1{fill:var(--r1)}.map .r2{fill:var(--r2)}.map .r3{fill:var(--r3)}.map .r4{fill:var(--r4)}
 .map .hl{fill:var(--carte-peche);fill-opacity:.16;stroke:var(--carte-point);stroke-width:2.5;opacity:0;transition:opacity .6s}
 .map .hl.on{opacity:1}
-.map .deps{fill:none;stroke:var(--depline);stroke-width:.8}
 .map .dots circle{fill:var(--dot);transition:fill .6s}
 .map .dots{filter:url(#glow)}
 .map .zoom{transform-origin:0 0;transition:transform 1.5s cubic-bezier(.65,0,.25,1)}
 .map .me{fill:var(--carte-point);stroke:#fff;stroke-width:2}
-.map .me-halo{fill:var(--carte-point);opacity:.45}
+.map .me-halo{fill:var(--carte-point)}
 .region-label{position:absolute;left:18px;top:16px;margin:0;padding:6px 14px;border:2px solid #1a1a1a;border-radius:6px 12px 8px 10px;background:var(--carte-peche);color:#1a1a1a;font-size:17px;font-weight:600;opacity:0;transition:opacity .5s;pointer-events:none}
 .region-label.on{opacity:1}
 .side{flex:1 1 340px;max-width:420px;display:flex;flex-direction:column;gap:26px}

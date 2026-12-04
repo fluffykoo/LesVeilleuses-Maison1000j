@@ -115,7 +115,6 @@ function dessinerCarte() {
     });
   });
   map.hl = el('path', { class: 'hl', d: 'M0 0' }, relief);
-  el('path', { class: 'deps', d: Object.values(F.deps).map((d) => d.d).join('') }, relief);
   map.dots = el('g', { class: 'dots' }, map.zoom);
   map.meHalo = el('circle', { class: 'me-halo', r: 6, opacity: 0 }, map.zoom);
   map.me = el('circle', { class: 'me', r: 6, opacity: 0 }, map.zoom);
@@ -160,6 +159,7 @@ function afficherInfosRegion(index) {
   map.regionInfoIndex = index;
   map.svg.querySelectorAll('.reg').forEach((path, i) => path.classList.toggle('selected', i === index));
   zoomSur(index);
+  $('regionLabel').textContent = F.regions[index].nom; $('regionLabel').classList.add('on');
   majInfosRegion();
 }
 
@@ -168,6 +168,7 @@ function effacerInfosRegion() {
   map.regionInfoIndex = null;
   map.svg.querySelectorAll('.reg.selected').forEach((path) => path.classList.remove('selected'));
   dezoom();
+  $('regionLabel').classList.remove('on');
   $('regionInfo').hidden = true;
 }
 
