@@ -5,20 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cinq moments avec Nina</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
 <style>
-/* VOICE: tendre, intime, sobre, comme un roman graphique
-   IDEA: une petite BD animée : on suit Nina pendant ses premiers mois, toujours depuis le même point de vue (le tien)
-   PICTURE: la scène illustrée, avec cartouches, bulles et téléphone qui apparaissent comme des cases qu'on lit
-   COLOUR and TYPE: rose poudré, vieux rose, lumière de lampe dorée, bleu ardoise du soir ; Cormorant Garamond + Source Sans 3
-   LAYOUT: chapitres en haut, scène 16:9, carte de question dessous, fenêtres qui s'allument */
 :root{color-scheme:light dark;
 --bg:light-dark(#FFFDF8,#141820);--ink:light-dark(#1a1a1a,#F1EFE8);--soft:light-dark(#4d4d4d,#BFC2CC);
 --card:light-dark(#fff,#1E2430);--line:light-dark(rgba(26,26,26,.22),#3b414d);
 --rose:light-dark(#C9302C,#ef716d);--lamp:#E9B93B;--slate:light-dark(#3A78C4,#8ab8f0);--ok:light-dark(#3A8A3F,#7fd1a4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Helvetica Neue",Arial,"Source Sans 3",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",sans-serif;overflow-x:clip}
 h1,h2,.serif{font-family:"DM Sans",sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
 .band{padding:clamp(18px,3vw,36px) max(5vw,16px);max-width:1080px;margin:0 auto}
 .kick{margin:0 0 6px;color:var(--rose);font-weight:700;font-size:15px}
@@ -42,7 +37,7 @@ header p{margin:8px 0 0;color:var(--soft);max-width:62ch}
 .fx{position:absolute;inset:0;z-index:2}
 .cap,.say,.phone,.clock{position:absolute;animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-.cap{left:3%;bottom:4%;max-width:min(58%,520px);padding:10px 14px;background:#fbf4f1f0;color:#2b2433;border-radius:4px;font:italic 500 clamp(15px,2vw,21px)/1.25 "Cormorant Garamond",Georgia,serif;box-shadow:0 6px 18px #0003}
+.cap{left:3%;bottom:4%;max-width:min(58%,520px);padding:10px 14px;background:#fbf4f1f0;color:#2b2433;border-radius:4px;font:italic 500 clamp(15px,2vw,21px)/1.25 "DM Sans",sans-serif;box-shadow:0 6px 18px #0003}
 .say{max-width:min(40%,360px);padding:10px 15px;background:#fff;color:#2b2433;border-radius:18px;font-size:clamp(13px,1.7vw,17px);line-height:1.35;box-shadow:0 6px 18px #0003;transition:opacity .5s}
 .say::after{content:"";position:absolute;bottom:-9px;width:18px;height:14px;background:inherit;clip-path:polygon(0 0,100% 0,30% 100%)}
 .say.l::after{left:22px}.say.r::after{right:22px;clip-path:polygon(0 0,100% 0,70% 100%)}
@@ -64,12 +59,12 @@ header p{margin:8px 0 0;color:var(--soft);max-width:62ch}
 @keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
 .seen{align-self:flex-end;font-size:11px;color:#ffffff88;margin-top:-3px}
 .clock{left:4%;top:7%;color:#fff;font:600 clamp(28px,6vw,60px)/1 "DM Sans",sans-serif;text-shadow:0 0 20px #f1c87877}
-.clock small{display:block;font:600 14px "Source Sans 3",sans-serif;color:#ffffffaa;margin-top:4px}
+.clock small{display:block;font:600 14px "DM Sans",sans-serif;color:#ffffffaa;margin-top:4px}
 .intro{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:clamp(18px,6vw,64px);color:#fff;background:linear-gradient(90deg,#1e1a2ee8,#1e1a2e99 60%,#1e1a2e33)}
 .intro h2{font-size:clamp(26px,4vw,44px);max-width:18ch}
 .intro p{margin:0;max-width:44ch}
 .tools{position:absolute;z-index:4;right:10px;top:10px;display:flex;gap:6px}
-.tools button{font:600 13px "Source Sans 3",sans-serif;min-height:34px;padding:4px 12px;border-radius:999px;border:0;background:#1e1a2ebb;color:#fff;cursor:pointer}
+.tools button{font:600 13px "DM Sans",sans-serif;min-height:34px;padding:4px 12px;border-radius:999px;border:0;background:#1e1a2ebb;color:#fff;cursor:pointer}
 .ask{margin-top:16px;padding:clamp(18px,3vw,28px);background:var(--card);border-radius:14px;border:1px solid var(--line)}
 .ask[hidden]{display:none}
 .ask h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:14px}
@@ -91,7 +86,7 @@ header p{margin:8px 0 0;color:var(--soft);max-width:62ch}
 :focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
 .fb{margin:14px 0 0;padding-left:14px;border-left:3px solid var(--ok)}
 .fb.no{border-color:var(--rose)}.fb:empty{display:none}
-.keep{margin:12px 0 0;font:italic 500 20px/1.3 "Cormorant Garamond",Georgia,serif}
+.keep{margin:12px 0 0;font:italic 500 20px/1.3 "DM Sans",sans-serif}
 .keep:empty{display:none}
 .lights{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-top:22px}
 .lights b{font:600 20px/1 "DM Sans",sans-serif;margin-right:6px}
@@ -152,8 +147,7 @@ header p{margin:8px 0 0;color:var(--soft);max-width:62ch}
 
   <div class="lights" id="lights" aria-hidden="true"><b>Fenêtres allumées</b></div>
 
-  <p class="sos">Si une mère parle de mourir ou de disparaître : ne la laisse pas seule et appelle le <strong>3114</strong> (prévention du suicide, 24h/24, gratuit) ou le <strong>15</strong>.</p>
-  <p class="note">Prototype : les scènes sont animées à partir d'images fixes de ta vidéo. Quand tu auras les plans animés, ajoute <code>video: 'fichier.mp4'</code> à une scène pour le lire à la place.</p>
+  <p class="sos">Si une mère parle de disparaître : ne la laisse pas seule et appelle le <strong>3114</strong> (prévention du suicide, 24h/24, gratuit) ou le <strong>15</strong>.</p>
 </main>
 
 <script>
@@ -363,8 +357,7 @@ $('#start').addEventListener('click', () => { $('#intro').remove(); cur = 0; pla
 $('#replay').addEventListener('click', () => play(false));
 $('#skip').addEventListener('click', () => play(true));
 $('#again').addEventListener('click', () => { cur = 0; lit = 0; wins.forEach(w => w.classList.remove('on')); play(false); stage.scrollIntoView({ block: 'nearest' }); });
-// Sur ton site : remplace href="#carte" par l'ancre de ta section carte.
-}
+
 </script>
 </body>
 </html>

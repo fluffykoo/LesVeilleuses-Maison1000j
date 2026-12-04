@@ -1,7 +1,7 @@
 /* Les Veilleuses — piste « Veilleuse dessinée » */
 :root{
   --red:#C9302C;--blue:#3A78C4;--yellow:#E9B93B;--pink:#D65FA8;--green:#3A8A3F;--orange:#E8922E;--brown:#6B4F27;
-  --px:"Pixelify Sans","Courier New",monospace;
+  --px:"DM Sans",sans-serif;
 }
 body.day{--bg:#FFFDF8;--ink:#1a1a1a;--mut:#4d4d4d;--card:#fff;--house:#fff;--win:#fff;--lamp:#EDE3D3;--halo:0;--stars:0;
   --wb1:#CFE0F3;--wb2:#F6E2A8;--wb3:#F3CFE3;--r0:#F6E2A8;--r1:#F3CFE3;--r2:#CFE0F3;--r3:#D3E8CF;--r4:#F7DCC0;--regline:#FFFDF8;--depline:rgba(26,26,26,.18);--dot:#1a1a1a;--sec:#F6F0E4}
@@ -10,7 +10,7 @@ body.night{--bg:#141820;--ink:#F1EFE8;--mut:#BFC2CC;--card:#1E2430;--house:#232B
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .6s,color .6s;overflow-x:hidden}
+body{margin:0;font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .6s,color .6s;overflow-x:hidden}
 .px{font-family:var(--px)}
 .red{color:var(--red)}
 .muted{color:var(--mut)}
@@ -82,11 +82,11 @@ h1{margin:0;font-weight:400;font-size:clamp(46px,6.6vw,96px);line-height:.98}
 .form{width:min(460px,100%);display:flex;flex-direction:column;gap:10px;padding:26px;background:#FFFDF8;color:#1a1a1a;border-color:#1a1a1a;box-shadow:7px 7px 0 #1a1a1a;max-height:100%;overflow:auto}
 .form-title{margin:0 0 4px;font-size:clamp(20px,2.4vw,26px);line-height:1.15}
 .form label{font-size:18px}
-.form small{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;color:#4d4d4d}
+.form small{font-family:"DM Sans",sans-serif;font-size:13px;color:#4d4d4d}
 .form input{min-height:50px;padding:0 16px;border:2px solid #1a1a1a;border-radius:6px 12px 8px 10px;background:#fff;color:#1a1a1a;font-size:19px}
 .form input[aria-invalid="true"]{border-color:#B0261F;background:#FFF3F1}
 .form .btn{margin-top:8px}
-.form .consent{display:flex;gap:10px;align-items:flex-start;font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;line-height:1.4;color:#333;cursor:pointer}
+.form .consent{display:flex;gap:10px;align-items:flex-start;font-family:"DM Sans",sans-serif;font-size:13px;line-height:1.4;color:#333;cursor:pointer}
 .form .consent input{min-height:0;width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--red);padding:0}
 .err:empty{min-height:0}
 .err{margin:0;min-height:18px;font-size:14px;font-weight:600;color:#B0261F}
@@ -130,7 +130,7 @@ body.night .map .dots{filter:url(#glow)}
 .panel .btn{align-self:flex-start}
 .panel-title{font-size:26px;line-height:1.15}
 .counter{margin:0;font-size:30px;line-height:1.2;text-align:center}
-.counter small{font-family:"Helvetica Neue",Arial,sans-serif;font-size:15px;color:var(--mut)}
+.counter small{font-family:"DM Sans",sans-serif;font-size:15px;color:var(--mut)}
 
 /* Pied de page */
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:40px;padding-bottom:40px;font-size:14px}
