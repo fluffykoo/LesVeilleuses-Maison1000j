@@ -22,6 +22,7 @@ Prototype du site de campagne de Maisons des 1000 jours. On regarde une vidéo d
 - `backend/` : l'API en Java / Spring Boot qui enregistre les points, et le tableau de bord de l'asso (`src/main/resources/static/admin`)
 - `medias/` : la vidéo de sensibilisation et l'image d'aperçu pour le partage (`partage.jpg`)
 - `aller-plus-loin/` : la page « Aller plus loin : 5 moments avec Nina »
+
 ## Deux façons de tester
 
 Le choix se fait avec une seule ligne dans `frontend/config.js` : `apiUrl`.
