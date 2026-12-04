@@ -16,70 +16,68 @@ Prototype du site de campagne de Maisons des 1000 jours. On regarde une vidéo d
 
 - `frontend/` : le site
   - `index.html`, `style.css` : la page
-  - `app.js` : la vidéo, le formulaire et l'animation de la carte
-  - `config.js` : les réglages (mode de test et vidéo)
+  - `app.js` : la vidéo, le formulaire, l'animation de la carte et le partage
+  - `config.js` : les réglages (adresse de l'API, vidéo, adresse de partage)
   - `france-data.js` : les contours des régions et des départements
-- `backend/` : l'API en Java / Spring Boot qui enregistre les points, et le tableau de bord de l'asso (`src/main/resources/static/admin`)
-- `medias/` : la vidéo de sensibilisation et l'image d'aperçu pour le partage (`partage.jpg`)
-- `aller-plus-loin/` : la page « Aller plus loin : 5 moments avec Nina »
+  - `medias/` : la vidéo de sensibilisation et l'image d'aperçu pour le partage (`partage.jpg`)
+  - `aller-plus-loin/` : la page « Aller plus loin : 5 moments avec Nina »
+- `backend/` : l'application Java / Spring Boot. Elle sert le site, enregistre les points, et contient le tableau de bord de l'asso (`src/main/resources/static/admin`) et la page de connexion
+- `Dockerfile` : la recette pour mettre le tout en ligne (voir [DEPLOIEMENT.md](DEPLOIEMENT.md))
 
-## Deux façons de tester
+## Lancer le projet en local
 
-Le choix se fait avec une seule ligne dans `frontend/config.js` : `apiUrl`.
-
-| | Option 1 : mode démo | Option 2 : avec le backend |
-|---|---|---|
-| Réglage | `apiUrl: null,` | `apiUrl: 'http://localhost:8080',` |
-| À lancer | le site seulement | le site + le backend |
-| Points sur la carte | inventés, déjà remplis | les vrais points enregistrés (carte vide au départ) |
-| Mon point | s'affiche pendant l'animation, disparaît au rechargement | enregistré, toujours là au rechargement |
-| Pour quoi faire | montrer le prototype | tester l'enregistrement |
-
-Pour savoir dans quel mode on est, il suffit de regarder sous le compteur : en mode démo, c'est écrit « données de démonstration ».
-
-Après chaque changement dans `config.js`, recharger la page avec **Cmd+Shift+R** (Ctrl+Shift+R sur Windows), sinon le navigateur garde l'ancienne version.
-
-### Option 1 : mode démo
-
-Rien d'autre à installer. Dans `config.js`, mettre `apiUrl: null,`, puis lancer un serveur local dans `frontend` :
-
-```bash
-cd frontend
-python3 -m http.server 5500
-```
-
-et ouvrir http://localhost:5500. L'extension Live Server de VS Code marche aussi. Python sert juste à lancer ce petit serveur, le site lui-même est en HTML / CSS / JavaScript.
-
-### Option 2 : avec le backend
-
-Il faut Java 21 ou plus et Maven. On utilise deux terminaux.
-
-Terminal 1, le backend :
+Il faut Java 21 ou plus et Maven.
 
 ```bash
 cd backend
 mvn spring-boot:run
 ```
 
-Quand on voit `Started VeilleusesApplication`, le serveur tourne sur le port 8080. Le terminal reste ensuite bloqué sur cette ligne : c'est normal, il faut le laisser ouvert (Ctrl+C pour l'arrêter). Les avertissements `sun.misc.Unsafe` au début viennent de Maven, on peut les ignorer.
+Quand on voit `Started VeilleusesApplication`, tout tourne sur http://localhost:8080 :
 
-Pour vérifier que l'API répond : http://localhost:8080/api/points doit afficher quelque chose comme `{"departements":{},"outreMer":0,"total":0}`.
+- http://localhost:8080 : le site
+- http://localhost:8080/aller-plus-loin/ : la page « Aller plus loin »
+- http://localhost:8080/admin : le tableau de bord (compte de test `admin` / `veilleuses`)
 
-Terminal 2, le site : dans `config.js`, mettre `apiUrl: 'http://localhost:8080',`, puis lancer le serveur du site comme dans l'option 1 et ouvrir http://localhost:5500.
+Le terminal reste ensuite bloqué sur cette ligne : c'est normal, il faut le laisser ouvert (Ctrl+C pour l'arrêter). Les avertissements `sun.misc.Unsafe` au début viennent de Maven, on peut les ignorer.
+
+Le backend sert lui-même les fichiers du dossier `frontend/` : il les recopie à chaque lancement. Après une modification du site, il faut donc arrêter et relancer `mvn spring-boot:run`.
 
 À savoir :
 
 - Les points sont enregistrés dans une base H2, dans `backend/data`. Pour repartir d'une carte vide, arrêter le serveur et supprimer ce dossier.
 - Le navigateur se souvient du point qu'on a allumé et affiche directement « Votre point brille en… ». Pour refaire le parcours depuis le début, utiliser une fenêtre de navigation privée.
-- Repasser en `apiUrl: null` ne supprime pas les points enregistrés : on les retrouve en remettant l'adresse du backend.
+- Après une modification, recharger la page avec **Cmd+Shift+R** (Ctrl+Shift+R sur Windows), sinon le navigateur peut garder l'ancienne version.
+
+### Pour travailler sur le site sans relancer Java à chaque fois
+
+Garder le backend lancé, et ouvrir en plus le site avec un petit serveur sur le port 5500 :
+
+```bash
+cd frontend
+python3 -m http.server 5500
+```
+
+Sur http://localhost:5500, le site utilise automatiquement l'API de http://localhost:8080, et il suffit de recharger la page après chaque modification. (Python sert juste à lancer ce petit serveur, le site lui-même est en HTML / CSS / JavaScript.)
+
+### Avec des données d'exemple
+
+Pour avoir une carte et un tableau de bord déjà remplis, lancer le backend avec le profil `demo` :
+
+```bash
+cd backend
+mvn spring-boot:run -Dspring-boot.run.profiles=demo
+```
+
+Le profil `demo` utilise une base en mémoire à part, effacée à l'arrêt du serveur, et affiche « données de démonstration » sous le compteur. C'est ce profil qui tourne sur la version démo en ligne.
 
 ## Tableau de bord de l'association
 
-Quand le backend tourne, le tableau de bord est sur http://localhost:8080/admin. Si on n'est pas connecté, on arrive d'abord sur la page de connexion (http://localhost:8080/connexion), aux couleurs de la charte d'Ensemble pour la Petite Enfance.
+Quand le backend tourne, le tableau de bord est sur http://localhost:8080/admin (en ligne : `https://<adresse du site>/admin`). Si on n'est pas connecté, on arrive d'abord sur la page de connexion (http://localhost:8080/connexion), aux couleurs de la charte d'Ensemble pour la Petite Enfance.
 
 Pour mettre le vrai logo sur la page de connexion : déposer le logo blanc dans `backend/src/main/resources/static/` (par exemple `logo-epe-blanc.svg`), puis suivre le commentaire « LOGO » dans `connexion.html`.
 
-Compte par défaut : `admin` / `veilleuses`. Il se change dans `backend/src/main/resources/application.properties`, ou avec les variables d'environnement `ADMIN_UTILISATEUR` et `ADMIN_MOT_DE_PASSE`. À changer avant toute mise en ligne.
+Compte par défaut, en local uniquement : `admin` / `veilleuses`. En ligne, l'identifiant et le mot de passe se règlent avec les variables d'environnement `ADMIN_UTILISATEUR` et `ADMIN_MOT_DE_PASSE` (voir [DEPLOIEMENT.md](DEPLOIEMENT.md)).
 
 On y trouve :
 
@@ -91,16 +89,8 @@ On y trouve :
 - deux exports CSV : les e-mails (pour un outil d'envoi comme Brevo ou Mailchimp) et les points par jour et par département
 
 La période (7 jours, 30 jours, 90 jours ou depuis le début) se choisit en haut de la page.
-### Tableau de bord avec des données d'exemple
 
-Pour montrer le tableau de bord sans vraies données, lancer le backend avec le profil `demo` :
-
-```bash
-cd backend
-mvn spring-boot:run -Dspring-boot.run.profiles=demo
-```
-
-Puis ouvrir http://localhost:8080/admin et se connecter avec `admin` / `veilleuses`. Ce profil utilise une base en mémoire à part, effacée à l'arrêt du serveur. Elle contient les mêmes points par département que la carte de démonstration, 9 points en Outre-mer et 12 abonnés fictifs (adresses en `.test`). Rien n'est ajouté à la base locale habituelle ni à la base en ligne.
+Avec le profil `demo` (voir plus haut), le tableau de bord est rempli de données fictives : les mêmes points par département que la carte de démonstration, 9 points en Outre-mer et 12 abonnés fictifs (adresses en `.test`).
 
 ## Les e-mails
 
@@ -119,6 +109,13 @@ Si la formation reste sur Genially, on peut mettre sur la dernière diapo un bou
 ## Données personnelles
 
 Pour chaque point, on garde seulement le département et la date. L'e-mail, s'il est donné, est stocké à part et n'est pas relié au point : même depuis le tableau de bord, on ne peut pas savoir qui a allumé quel point.
+
+## Mise en ligne
+
+Le guide pas à pas est dans [DEPLOIEMENT.md](DEPLOIEMENT.md) :
+
+- **version démo** : tout le projet sur Render, avec le profil `demo` (gratuit, un seul compte, données d'exemple) ;
+- **vrai site** : Render + une base PostgreSQL sur Neon, avec des comptes au nom de l'association.
 
 ## Charte graphique
 

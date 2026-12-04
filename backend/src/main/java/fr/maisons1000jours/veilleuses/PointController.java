@@ -5,6 +5,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,10 +23,14 @@ public class PointController {
     private final AbonneRepository abonnes;
     private final LimiteurDeRequetes limiteur;
 
-    public PointController(PointRepository points, AbonneRepository abonnes, LimiteurDeRequetes limiteur) {
+    private final boolean demonstration;
+
+    public PointController(PointRepository points, AbonneRepository abonnes, LimiteurDeRequetes limiteur,
+                           @Value("${veilleuses.demonstration:false}") boolean demonstration) {
         this.points = points;
         this.abonnes = abonnes;
         this.limiteur = limiteur;
+        this.demonstration = demonstration;
     }
 
     public record DemandePoint(
@@ -33,7 +38,8 @@ public class PointController {
             @Email @Size(max = 254) String email,
             Boolean consentement) {}
 
-    public record Statistiques(Map<String, Long> departements, long outreMer, long total) {}
+    /** demonstration = true quand le serveur tourne avec le profil démo (données fictives). */
+    public record Statistiques(Map<String, Long> departements, long outreMer, long total, boolean demonstration) {}
 
     public record PointAllume(String departement, boolean outreMer) {}
 
@@ -48,7 +54,7 @@ public class PointController {
             if (CodePostal.OUTRE_MER.contains(ligne.getDepartement())) outreMer += ligne.getTotal();
             else parDepartement.put(ligne.getDepartement(), ligne.getTotal());
         }
-        return new Statistiques(parDepartement, outreMer, total);
+        return new Statistiques(parDepartement, outreMer, total, demonstration);
     }
 
     /** Allume un point. Corps : { "codePostal": "69003", "email": "facultatif@exemple.fr" } */
