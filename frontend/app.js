@@ -64,7 +64,7 @@ const api = {
 };
 
 /* ---------- Carte ---------- */
-const map = { svg: $('map'), zoom: null, dots: null, hl: null, me: null, meHalo: null, counts: {}, outreMer: 0 };
+const map = { svg: $('map'), zoom: null, dots: null, hl: null, me: null, meHalo: null, counts: {}, outreMer: 0, regionInfoIndex: null };
 
 function el(tag, attrs = {}, parent) {
   const n = document.createElementNS(SVGNS, tag);
@@ -103,7 +103,17 @@ function dessinerCarte() {
   s.setAttribute('viewBox', `-10 -10 ${F.w + 20} ${F.h + 20}`);
   map.zoom = el('g', { class: 'zoom' }, s);
   const relief = el('g', { filter: 'url(#rough)' }, map.zoom);
-  F.regions.forEach((r, i) => { const p = el('path', { d: r.d, class: `reg r${i % 5}` }, relief); el('title', {}, p).textContent = r.nom; });
+  F.regions.forEach((r, i) => {
+    const p = el('path', { d: r.d, class: `reg r${i % 5}`, tabindex: 0, role: 'button', 'aria-label': `Voir les informations pour ${r.nom}` }, relief);
+    el('title', {}, p).textContent = r.nom;
+    p.addEventListener('click', () => afficherInfosRegion(i));
+    p.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        afficherInfosRegion(i);
+      }
+    });
+  });
   map.hl = el('path', { class: 'hl', d: 'M0 0' }, relief);
   el('path', { class: 'deps', d: Object.values(F.deps).map((d) => d.d).join('') }, relief);
   map.dots = el('g', { class: 'dots' }, map.zoom);
@@ -128,7 +138,43 @@ function majCompteur() {
   const total = Object.values(map.counts).reduce((a, b) => a + b, 0);
   $('count').textContent = total.toLocaleString('fr-FR');
   $('domLine').textContent = `+ ${map.outreMer.toLocaleString('fr-FR')} en Outre-mer` + (DEMO ? ' · données de démonstration' : '');
+  majInfosRegion();
 }
+
+function majInfosRegion() {
+  const index = map.regionInfoIndex;
+  if (index === null) return;
+  const region = F.regions[index];
+  const total = Object.entries(map.counts).reduce((sum, [code, count]) => (
+    sum + (F.deps[code]?.r === index ? count : 0)
+  ), 0);
+  $('regionInfoTitle').textContent = region.nom;
+  $('regionInfoText').textContent = total
+    ? `Rejoignez les ${total.toLocaleString('fr-FR')} personnes qui font déjà briller cette région.`
+    : 'Aucun point n’y brille encore. Le vôtre peut être le premier.';
+  $('regionInfoCount').textContent = `${total.toLocaleString('fr-FR')} ${total === 1 ? 'point allumé' : 'points allumés'}${DEMO ? ' · simulation' : ''}`;
+  $('regionInfo').hidden = false;
+}
+
+function afficherInfosRegion(index) {
+  map.regionInfoIndex = index;
+  map.svg.querySelectorAll('.reg').forEach((path, i) => path.classList.toggle('selected', i === index));
+  zoomSur(index);
+  majInfosRegion();
+}
+
+function effacerInfosRegion() {
+  if (map.regionInfoIndex === null) return;
+  map.regionInfoIndex = null;
+  map.svg.querySelectorAll('.reg.selected').forEach((path) => path.classList.remove('selected'));
+  dezoom();
+  $('regionInfo').hidden = true;
+}
+
+document.addEventListener('click', (event) => {
+  if (event.target instanceof Element && event.target.closest('.map .reg')) return;
+  effacerInfosRegion();
+});
 
 function zoomSur(regionIndex) {
   const [x0, y0, x1, y1] = F.regions[regionIndex].box;

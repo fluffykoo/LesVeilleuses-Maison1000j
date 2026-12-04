@@ -136,7 +136,8 @@ h1{margin:0;font-weight:700;font-size:clamp(44px,6vw,88px);line-height:1.02;lett
 }
 .map{width:100%;height:auto;display:block;overflow:hidden}
 .map path{vector-effect:non-scaling-stroke}
-.map .reg{stroke:var(--regline);stroke-width:2;stroke-linejoin:round;transition:fill .6s}
+.map .reg{stroke:var(--regline);stroke-width:2;stroke-linejoin:round;cursor:pointer;outline:none;transition:fill .2s,stroke .2s,stroke-width .2s}
+.map .reg:hover,.map .reg:focus-visible,.map .reg.selected{stroke:#F1C878;stroke-width:3.5}
 .map .r0{fill:var(--r0)}.map .r1{fill:var(--r1)}.map .r2{fill:var(--r2)}.map .r3{fill:var(--r3)}.map .r4{fill:var(--r4)}
 .map .hl{fill:var(--carte-peche);fill-opacity:.16;stroke:var(--carte-point);stroke-width:2.5;opacity:0;transition:opacity .6s}
 .map .hl.on{opacity:1}
@@ -153,6 +154,8 @@ h1{margin:0;font-weight:700;font-size:clamp(44px,6vw,88px);line-height:1.02;lett
 .panel p{margin:0}
 .panel .btn{align-self:flex-start}
 .panel-title{font-size:24px;font-weight:700;line-height:1.2}
+.region-info{border-color:var(--epe3);animation:fadeUp .25s ease-out}
+.region-info .region-count{font-size:19px;font-weight:700;color:var(--epe2)}
 .counter{margin:0;font-size:26px;font-weight:600;line-height:1.3;text-align:center}
 .counter #count{font-weight:700}
 .counter small{font-size:15px;font-weight:300;color:var(--mut)}
