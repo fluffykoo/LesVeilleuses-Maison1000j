@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion — Les Veilleuses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* Couleurs de la charte Ensemble pour la Petite Enfance */
+:root{
+  --epe1:#265377; --epe2:#216B85; --epe3:#4788A5; --epe4:#A6D39F;
+  --epe5:#8FBDC1; --epe6:#E8F8FA; --epe7:#E3EFF0; --epe8:#D7F0D2;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;font-weight:300;color:var(--epe1);
+  background:linear-gradient(135deg,var(--epe6) 0%,var(--epe7) 45%,var(--epe8) 100%);
+  display:grid;place-items:center;padding:24px}
+:focus-visible{outline:3px solid var(--epe3);outline-offset:3px}
+
+.carte{width:min(920px,100%);display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:24px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(38,83,119,.16)}
+
+/* Panneau bleu : texte uniquement en blanc (règle de la charte) */
+.intro{position:relative;background:var(--epe1);color:#fff;padding:48px 44px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;overflow:hidden}
+.intro::after{content:"";position:absolute;right:-90px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:var(--epe2);opacity:.55}
+.intro::before{content:"";position:absolute;right:40px;bottom:120px;width:90px;height:90px;border-radius:50%;background:var(--epe3);opacity:.35}
+.marque{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.marque img{height:44px;width:auto;display:block}
+.marque .nom{font-weight:600;font-size:15px;line-height:1.2}
+.intro h1{position:relative;z-index:1;margin:0;font-weight:700;font-size:38px;line-height:1.1}
+.intro p{position:relative;z-index:1;margin:14px 0 0;font-size:17px;line-height:1.6;max-width:34ch}
+.intro .picto{position:relative;z-index:1;width:64px;height:64px}
+.intro .picto path,.intro .picto circle{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Formulaire */
+.form{padding:48px 44px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.form h2{margin:0;font-weight:600;font-size:26px}
+.form .aide{margin:-8px 0 4px;font-size:15px}
+.champ{display:flex;flex-direction:column;gap:6px}
+label{font-weight:500;font-size:15px}
+input{width:100%;min-height:50px;padding:0 16px;border:1.5px solid var(--epe5);border-radius:12px;background:#fff;
+  font:400 17px "DM Sans",system-ui,sans-serif;color:var(--epe1);transition:border-color .15s,box-shadow .15s}
+input:hover{border-color:var(--epe3)}
+input:focus{outline:none;border-color:var(--epe1);box-shadow:0 0 0 4px rgba(71,136,165,.25)}
+.mdp{position:relative}
+.mdp input{padding-right:64px}
+.voir{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:38px;padding:0 10px;border:0;border-radius:8px;background:none;
+  font:500 14px "DM Sans",system-ui,sans-serif;color:var(--epe2);cursor:pointer}
+.voir:hover{background:var(--epe6)}
+button[type=submit]{min-height:52px;margin-top:6px;border:0;border-radius:12px;background:var(--epe1);color:#fff;
+  font:600 17px "DM Sans",system-ui,sans-serif;cursor:pointer;transition:background .15s,transform .1s}
+button[type=submit]:hover{background:var(--epe2)}
+button[type=submit]:active{transform:translateY(1px)}
+button[type=submit][disabled]{opacity:.7;cursor:wait}
+
+.message{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;font-size:15px;font-weight:400;line-height:1.45}
+.message svg{flex:none;margin-top:1px}
+.message.erreur{background:#FDECEA;border:1.5px solid #E7A9A3}
+.message.erreur svg{color:#B3261E}
+.message.info{background:var(--epe8);border:1.5px solid var(--epe4)}
+.message.info svg{color:var(--epe2)}
+.message strong{font-weight:700}
+.pied{margin:6px 0 0;font-size:13px;line-height:1.5}
+.pied a{color:var(--epe2);font-weight:500}
+
+@media (max-width:760px){
+  body{padding:0;display:block}
+  .carte{grid-template-columns:1fr;grid-template-rows:auto 1fr;border-radius:0;min-height:100vh;box-shadow:none}
+  .intro{padding:32px 24px;gap:20px}
+  .intro h1{font-size:30px}
+  .intro .picto,.intro::before{display:none}
+  .form{padding:32px 24px 40px;justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="carte">
+  <section class="intro" aria-labelledby="titre">
+    <div class="marque">
+      <!-- LOGO : déposer le logo blanc d'Ensemble pour la Petite Enfance dans static/logo-epe-blanc.svg (ou .png)
+           et remplacer le bloc <svg> + <span> ci-dessous par :
+           <img src="/logo-epe-blanc.svg" alt="Ensemble pour la Petite Enfance"> -->
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 19 L20 7 L34 19 V34 H6 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="20" cy="24" r="4.5" fill="#A6D39F"/></svg>
+      <span class="nom">Ensemble pour<br>la Petite Enfance</span>
+    </div>
+    <div>
+      <h1 id="titre">Les Veilleuses</h1>
+      <p>Tableau de bord de la campagne : suivez les veilleuses allumées partout en France et gérez la liste des abonnés.</p>
+    </div>
+    <svg class="picto" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M22 50 V42 M42 50 V42 M18 50 H46"/>
+      <path d="M20 42 Q20 22 32 20 Q44 22 44 42 Z"/>
+      <circle cx="32" cy="14" r="3.5"/>
+      <path d="M10 22 L14 24 M54 22 L50 24 M32 4 V7"/>
+    </svg>
+  </section>
+
+  <section class="form" aria-labelledby="connexion">
+    <h2 id="connexion">Connexion</h2>
+    <p class="aide">Accès réservé à l’équipe de l’association.</p>
+
+    <div class="message erreur" id="msgErreur" role="alert" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span><strong>Identifiant ou mot de passe incorrect.</strong> Vérifiez votre saisie et réessayez.</span>
+    </div>
+    <div class="message info" id="msgDeconnecte" role="status" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Vous êtes bien déconnecté·e. À bientôt !</span>
+    </div>
+
+    <form method="post" action="/login" id="formulaire">
+      <input type="hidden" name="_csrf" id="csrf">
+      <div class="champ">
+        <label for="username">Identifiant</label>
+        <input id="username" name="username" autocomplete="username" required autofocus>
+      </div>
+      <div class="champ" style="margin-top:16px">
+        <label for="password">Mot de passe</label>
+        <div class="mdp">
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" class="voir" id="voir" aria-controls="password" aria-pressed="false">Afficher</button>
+        </div>
+      </div>
+      <button type="submit" id="envoyer" style="width:100%;margin-top:22px">Se connecter</button>
+    </form>
+
+    <p class="pied">Mot de passe oublié ? Contactez la personne qui gère le site.<br>
+      <a href="http://localhost:5500">Retour au site Les Veilleuses</a></p>
+  </section>
+</main>
+
+<script>
+  // Messages selon l'adresse : /connexion?erreur ou /connexion?deconnecte
+  const q = new URLSearchParams(location.search);
+  document.getElementById('msgErreur').hidden = !q.has('erreur');
+  document.getElementById('msgDeconnecte').hidden = !q.has('deconnecte');
+
+  // Jeton anti-CSRF : Spring le dépose dans le cookie XSRF-TOKEN, on le renvoie avec le formulaire
+  document.getElementById('formulaire').addEventListener('submit', () => {
+    const m = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
+    document.getElementById('csrf').value = m ? decodeURIComponent(m[1]) : '';
+    document.getElementById('envoyer').disabled = true;
+    document.getElementById('envoyer').textContent = 'Connexion…';
+  });
+
+  // Afficher / masquer le mot de passe
+  const voir = document.getElementById('voir'), mdp = document.getElementById('password');
+  voir.addEventListener('click', () => {
+    const visible = mdp.type === 'password';
+    mdp.type = visible ? 'text' : 'password';
+    voir.textContent = visible ? 'Masquer' : 'Afficher';
+    voir.setAttribute('aria-pressed', String(visible));
+    mdp.focus();
+  });
+</script>
+</body>
+</html>

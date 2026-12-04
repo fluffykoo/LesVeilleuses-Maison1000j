@@ -34,11 +34,6 @@ public class Abonne {
         this.email = email;
     }
 
-    Abonne(String email, Instant creeLe) {
-        this.email = email;
-        this.creeLe = creeLe;
-    }
-
     public Long getId() { return id; }
     public String getEmail() { return email; }
     public Instant getCreeLe() { return creeLe; }

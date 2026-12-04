@@ -2,6 +2,16 @@
 
 Prototype du site de campagne de Maisons des 1000 jours. On regarde une vidéo de formation, on donne son code postal, et un point s'allume sur la carte de France.
 
+## Aperçu
+
+| Page d’accueil | Site en mode nuit |
+|:---:|:---:|
+| <img src="images/s_day_top.png" alt="Page d’accueil des Veilleuses en mode jour" width="420"> | <img src="images/s_night_bot.png" alt="Carte des veilleuses en mode nuit" width="420"> |
+
+| Connexion à l’administration | Tableau de bord de l’association |
+|:---:|:---:|
+| <img src="images/login.png" alt="Page de connexion à l’administration" width="420"> | <img src="images/d_new_top.png" alt="Tableau de bord des veilleuses" width="420"> |
+
 ## Les fichiers
 
 - `frontend/` : le site
@@ -38,23 +48,6 @@ python3 -m http.server 5500
 
 et ouvrir http://localhost:5500. L'extension Live Server de VS Code marche aussi. Python sert juste à lancer ce petit serveur, le site lui-même est en HTML / CSS / JavaScript.
 
-### Publier le site sur GitHub Pages
-
-Le workflow `.github/workflows/pages.yml` publie automatiquement le contenu de `frontend/` sur GitHub Pages à chaque push sur `main`. Pour l’activer, dans le dépôt GitHub, ouvrir **Settings → Pages**, puis choisir **GitHub Actions** comme source de publication. L’adresse du site apparaît ensuite dans ce même écran et dans le workflow terminé.
-
-Le site est publié en mode démo (`apiUrl: null`) : les points affichés ne sont pas enregistrés.
-
-### Tableau de bord en mode démo
-
-Le tableau de bord utilise normalement les données du backend. Pour l’ouvrir avec des données fictives cohérentes avec la carte de démonstration, lancer le backend avec le profil `demo` :
-
-```bash
-cd backend
-mvn spring-boot:run -Dspring-boot.run.profiles=demo
-```
-
-Ouvrir http://localhost:8080/admin et se connecter avec `admin` / `veilleuses`. Ce profil utilise une base H2 en mémoire séparée, détruite à l’arrêt du serveur. Il crée les mêmes nombres de points par département que la carte démo, 9 points d’Outre-mer et 12 abonnés fictifs (`.test`). Aucune donnée n’est ajoutée à la base locale habituelle ni à la base de production.
-
 ### Option 2 : avec le backend
 
 Il faut Java 21 ou plus et Maven. On utilise deux terminaux.
@@ -80,7 +73,9 @@ Terminal 2, le site : dans `config.js`, mettre `apiUrl: 'http://localhost:8080',
 
 ## Tableau de bord de l'association
 
-Quand le backend tourne, le tableau de bord est sur http://localhost:8080/admin.
+Quand le backend tourne, le tableau de bord est sur http://localhost:8080/admin. Si on n'est pas connecté, on arrive d'abord sur la page de connexion (http://localhost:8080/connexion), aux couleurs de la charte d'Ensemble pour la Petite Enfance.
+
+Pour mettre le vrai logo sur la page de connexion : déposer le logo blanc dans `backend/src/main/resources/static/` (par exemple `logo-epe-blanc.svg`), puis suivre le commentaire « LOGO » dans `connexion.html`.
 
 Compte par défaut : `admin` / `veilleuses`. Il se change dans `backend/src/main/resources/application.properties`, ou avec les variables d'environnement `ADMIN_UTILISATEUR` et `ADMIN_MOT_DE_PASSE`. À changer avant toute mise en ligne.
 
@@ -112,6 +107,12 @@ Si la formation reste sur Genially, on peut mettre sur la dernière diapo un bou
 ## Données personnelles
 
 Pour chaque point, on garde seulement le département et la date. L'e-mail, s'il est donné, est stocké à part et n'est pas relié au point : même depuis le tableau de bord, on ne peut pas savoir qui a allumé quel point.
+
+## Charte graphique
+
+Le site, le tableau de bord et la page de connexion suivent la charte d'Ensemble pour la Petite Enfance : police DM Sans, couleurs EPE 1 à 8, texte en bleu foncé (#265377) sur fond clair et en blanc sur fond bleu. Les couleurs sont regroupées en haut de `frontend/style.css` et de `backend/src/main/resources/static/admin/admin.css`.
+
+Seule la carte garde ses propres couleurs (régions pastel, points, point rouge qui s'allume), pour rester lisible.
 
 ## Crédits
 

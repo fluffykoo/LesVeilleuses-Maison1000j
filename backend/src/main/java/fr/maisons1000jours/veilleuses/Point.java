@@ -24,11 +24,6 @@ public class Point {
         this.departement = departement;
     }
 
-    Point(String departement, Instant creeLe) {
-        this.departement = departement;
-        this.creeLe = creeLe;
-    }
-
     public Long getId() { return id; }
     public String getDepartement() { return departement; }
     public Instant getCreeLe() { return creeLe; }

@@ -24,10 +24,11 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addMapping("/api/points").allowedOrigins(origines).allowedMethods("GET", "POST");
     }
 
-    /** /admin ouvre la page du tableau de bord. */
+    /** /admin ouvre le tableau de bord, /connexion la page de connexion. */
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
         registry.addRedirectViewController("/admin", "/admin/");
         registry.addViewController("/admin/").setViewName("forward:/admin/index.html");
+        registry.addViewController("/connexion").setViewName("forward:/connexion.html");
     }
 }

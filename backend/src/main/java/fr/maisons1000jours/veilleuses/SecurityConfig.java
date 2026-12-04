@@ -36,12 +36,14 @@ public class SecurityConfig {
             .authorizeHttpRequests(acces -> acces
                 .requestMatchers("/admin", "/admin/**", "/api/admin/**").hasRole("ADMIN")
                 .anyRequest().permitAll())
+            // Page de connexion de l'association (static/connexion.html) ; le formulaire est envoyé à POST /login
             .formLogin(login -> login
-                .loginPage("/login.html")
+                .loginPage("/connexion")
                 .loginProcessingUrl("/login")
                 .defaultSuccessUrl("/admin/", true)
+                .failureUrl("/connexion?erreur")
                 .permitAll())
-            .logout(logout -> logout.logoutSuccessUrl("/login.html?logout"))
+            .logout(logout -> logout.logoutSuccessUrl("/connexion?deconnecte"))
             .cors(Customizer.withDefaults())
             // Protection CSRF : le jeton est déposé dans un cookie que le tableau de bord renvoie en en-tête.
             // Le formulaire public du site (POST /api/points) n'utilise pas de session, il en est exempté.
