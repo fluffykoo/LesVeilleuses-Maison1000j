@@ -20,6 +20,8 @@ Prototype du site de campagne de Maisons des 1000 jours. On regarde une vidéo d
   - `config.js` : les réglages (mode de test et vidéo)
   - `france-data.js` : les contours des régions et des départements
 - `backend/` : l'API en Java / Spring Boot qui enregistre les points, et le tableau de bord de l'asso (`src/main/resources/static/admin`)
+- `medias/` : la vidéo de sensibilisation et l'image d'aperçu pour le partage (`partage.jpg`)
+- `aller-plus-loin/` : la page « Aller plus loin : 5 moments avec Nina »
 
 ## Deux façons de tester
 
