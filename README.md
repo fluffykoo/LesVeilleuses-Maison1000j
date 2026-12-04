@@ -89,6 +89,16 @@ On y trouve :
 - deux exports CSV : les e-mails (pour un outil d'envoi comme Brevo ou Mailchimp) et les points par jour et par département
 
 La période (7 jours, 30 jours, 90 jours ou depuis le début) se choisit en haut de la page.
+### Tableau de bord avec des données d'exemple
+
+Pour montrer le tableau de bord sans vraies données, lancer le backend avec le profil `demo` :
+
+```bash
+cd backend
+mvn spring-boot:run -Dspring-boot.run.profiles=demo
+```
+
+Puis ouvrir http://localhost:8080/admin et se connecter avec `admin` / `veilleuses`. Ce profil utilise une base en mémoire à part, effacée à l'arrêt du serveur. Elle contient les mêmes points par département que la carte de démonstration, 9 points en Outre-mer et 12 abonnés fictifs (adresses en `.test`). Rien n'est ajouté à la base locale habituelle ni à la base en ligne.
 
 ## Les e-mails
 
