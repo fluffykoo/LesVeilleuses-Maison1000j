@@ -150,9 +150,9 @@ function majInfosRegion() {
   ), 0);
   $('regionInfoTitle').textContent = region.nom;
   $('regionInfoText').textContent = total
-    ? `Rejoignez les ${total.toLocaleString('fr-FR')} personnes qui font déjà briller cette région.`
-    : 'Aucun point n’y brille encore. Le vôtre peut être le premier.';
-  $('regionInfoCount').textContent = `${total.toLocaleString('fr-FR')} ${total === 1 ? 'point allumé' : 'points allumés'}${DEMO ? ' · simulation' : ''}`;
+    ? `En ${region.nom}, ${total.toLocaleString('fr-FR')} ${total === 1 ? 'personne sait' : 'personnes savent'} déjà repérer les signes chez les jeunes parents. Rejoignez-les.`
+    : 'Personne ici pour l’instant. Soyez la première veilleuse de la région.';
+  $('regionInfoCount').textContent = `${total.toLocaleString('fr-FR')} ${total === 1 ? 'veilleuse' : 'veilleuses'}${DEMO ? ' · simulation' : ''}`;
   $('regionInfo').hidden = false;
 }
 
@@ -254,6 +254,15 @@ function panneau(nom) {
 
 let monPoint = null; // { dept, outreMer, x, y, region }
 
+/** « Vous rejoignez les N personnes sensibilisées en … » (sans compter la personne elle-même). */
+function messageBienvenue(region) {
+  const nom = F.regions[region].nom;
+  const autres = Object.entries(map.counts).reduce((n, [code, v]) => n + (F.deps[code]?.r === region ? v : 0), 0) - 1;
+  return autres > 0
+    ? `Vous rejoignez les ${autres.toLocaleString('fr-FR')} ${autres === 1 ? 'personne sensibilisée' : 'personnes sensibilisées'} en ${nom}.`
+    : `Vous êtes la première veilleuse en ${nom} !`;
+}
+
 async function animerMonPoint() {
   const p = monPoint;
   map.svg.closest('.map-card').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
@@ -288,7 +297,7 @@ async function animerMonPoint() {
   // 4. confirmation
   $('doneText').textContent = p.outreMer
     ? 'Un nouveau point brille désormais en Outre-mer : il rejoint le compteur dédié.'
-    : `Un nouveau point brille désormais en ${F.regions[p.region].nom}.`;
+    : messageBienvenue(p.region);
   montrer('emailText', !!p.email);
   panneau('panelDone');
 }
@@ -330,6 +339,52 @@ $('restartBtn').addEventListener('click', async () => {
   }
   animerMonPoint(); // rejouer l’animation sans modifier le thème du site
 });
+
+/* ---------- Partage ---------- */
+// Messages tout prêts. L'adresse du site est ajoutée à la fin.
+const PARTAGE = {
+  invitation: 'Deux mois après une naissance, une mère sur six traverse une dépression du post-partum, et souvent personne autour ne le voit. '
+    + 'En quelques minutes, on peut apprendre à repérer les signes. Je te partage Les Veilleuses : regarde la vidéo et rejoins le réseau →',
+  veilleuse: 'Je viens de devenir veilleuse ! En quelques minutes, j’ai appris à repérer les signes de détresse chez les jeunes parents '
+    + '(une mère sur six traverse une dépression du post-partum). Toi aussi, rejoins le réseau des Veilleuses →',
+  sujetEmail: 'Les Veilleuses : apprendre à repérer les signes chez les jeunes parents',
+};
+function adresseDuSite() {
+  // config.js peut fixer l'adresse officielle (shareUrl) ; sinon on prend celle de la page, sans #ancre ni ?paramètres
+  return CONFIG.shareUrl || (location.origin + location.pathname);
+}
+function preparerPartage(bloc) {
+  const url = adresseDuSite();
+  const texte = PARTAGE[bloc.dataset.share] || PARTAGE.invitation;
+  const message = `${texte} ${url}`;
+  const e = encodeURIComponent;
+  const liens = {
+    whatsapp: `https://wa.me/?text=${e(message)}`,
+    sms: `sms:?&body=${e(message)}`,
+    email: `mailto:?subject=${e(PARTAGE.sujetEmail)}&body=${e(message)}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${e(url)}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${e(url)}`,
+  };
+  const surMobile = matchMedia('(pointer: coarse)').matches;
+  const retour = bloc.querySelector('.share-feedback');
+  bloc.querySelectorAll('[data-share-via]').forEach((btn) => {
+    const via = btn.dataset.shareVia;
+    if (liens[via]) btn.href = liens[via];
+    if (via === 'sms') btn.hidden = !surMobile; // le SMS n'a de sens que sur un téléphone
+    if (via === 'natif') {
+      btn.hidden = !(surMobile && navigator.share);
+      btn.onclick = () => navigator.share({ title: 'Les Veilleuses', text: texte, url }).catch(() => {});
+    }
+    if (via === 'copier') {
+      btn.onclick = async () => {
+        try { await navigator.clipboard.writeText(message); retour.textContent = 'Message copié ! Collez-le où vous voulez (Instagram, Messenger…).'; }
+        catch (_) { retour.textContent = `Copiez ce message : ${message}`; }
+        setTimeout(() => { retour.textContent = ''; }, 6000);
+      };
+    }
+  });
+}
+document.querySelectorAll('[data-share]').forEach(preparerPartage);
 
 /* ---------- Démarrage ---------- */
 $('year').textContent = new Date().getFullYear();
