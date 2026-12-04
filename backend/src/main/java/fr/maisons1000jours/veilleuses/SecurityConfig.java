@@ -36,7 +36,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(acces -> acces
                 .requestMatchers("/admin", "/admin/**", "/api/admin/**").hasRole("ADMIN")
                 .anyRequest().permitAll())
-            // Page de connexion maison (static/connexion.html) ; le formulaire est envoyé à POST /login
+            // Page de connexion de l'association (static/connexion.html) ; le formulaire est envoyé à POST /login
             .formLogin(login -> login
                 .loginPage("/connexion")
                 .loginProcessingUrl("/login")
