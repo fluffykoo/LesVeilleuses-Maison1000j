@@ -90,7 +90,12 @@
             <p class="small">Le code postal sert seulement à placer un point anonyme. Votre e-mail n’est pas relié à votre point.</p>
           </form>
         </div>
-        <div class="overlay dark" id="afterScreen" hidden><a href="#carte" class="btn px">Vous êtes une veilleuse ✓ Voir la carte ↓</a></div>
+        <div class="overlay dark" id="afterScreen" hidden>
+          <div class="overlay-actions">
+            <a href="#carte" class="btn px">Vous êtes une veilleuse ✓ Voir la carte ↓</a>
+            <a class="btn btn-card px" href="aller-plus-loin/">Aller plus loin : 5 moments avec Nina</a>
+          </div>
+        </div>
       </div>
       <p class="polaroid-caption px">Chaque jour compte…</p>
     </div>
@@ -134,7 +139,10 @@
           <p class="px panel-title"><span class="red">Votre point est allumé !</span></p>
           <p id="doneText"></p>
           <p class="muted" id="emailText" hidden>Merci ! Nous vous tiendrons informé·e des prochaines actions de l’association.</p>
-          <button type="button" class="btn btn-card px" id="restartBtn">Recommencer</button>
+          <div class="panel-actions">
+            <a class="btn px" href="aller-plus-loin/">Aller plus loin : 5 moments avec Nina</a>
+            <button type="button" class="btn btn-card px" id="restartBtn">Recommencer</button>
+          </div>
         </div>
         <p class="counter px"><span class="red" id="count">…</span> points allumés partout en France<br><small id="domLine"></small></p>
       </div>

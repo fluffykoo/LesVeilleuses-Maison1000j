@@ -19,7 +19,7 @@ body.day{
   /* carte, version jour */
   --mapcard:#FFFFFF;--r0:#F6E2A8;--r1:#F3CFE3;--r2:#CFE0F3;--r3:#D3E8CF;--r4:#F7DCC0;--regline:#FFFDF8;--depline:rgba(26,26,26,.18);--dot:#1a1a1a}
 body.night{
-  --bg:var(--epe1);--ink:#FFFFFF;--mut:#FFFFFF;--card:var(--epe2);--sec:#1F4766;
+  --bg:#10172F;--ink:#FFFFFF;--mut:#FFFFFF;--card:#1A2748;--sec:#10172F;
   --ombre:#173A57;--ombre-btn:var(--epe4);--hl:var(--epe2);--trait:var(--epe5);
   --btn-bg:#FFFFFF;--btn-txt:var(--epe1);
   --house:var(--epe2);--win:var(--epe8);--lamp:var(--epe6);--halo:.45;--stars:1;--star:#FFFFFF;--glow:var(--epe6);
@@ -92,6 +92,8 @@ h1{margin:0;font-weight:700;font-size:clamp(44px,6vw,88px);line-height:1.02;lett
 .play:hover{transform:translate(-50%,-50%) scale(1.06)}
 .overlay{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:rgba(232,248,250,.4)}
 .overlay.dark{background:rgba(38,83,119,.6)}
+.overlay-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;text-align:center}
+.panel-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .bubble{margin:0;padding:10px 22px;border:2px solid var(--epe1);border-radius:8px 16px 10px 14px;background:#FFFFFF;color:var(--epe1);font-size:clamp(26px,3.6vw,46px);font-weight:700;box-shadow:5px 5px 0 var(--epe4);animation:fadeUp .9s ease-out both}
 .bar{position:absolute;left:24px;right:24px;bottom:18px;display:flex;align-items:center;gap:14px;font-size:15px;font-weight:600;color:var(--epe1)}
 .track{flex:1;height:8px;border:2px solid var(--epe1);border-radius:6px;background:#fff;overflow:hidden}
