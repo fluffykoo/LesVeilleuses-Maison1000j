@@ -24,11 +24,14 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addMapping("/api/points").allowedOrigins(origines).allowedMethods("GET", "POST");
     }
 
-    /** /admin ouvre le tableau de bord, /connexion la page de connexion. */
+    /** /admin ouvre le tableau de bord, /connexion la page de connexion, /aller-plus-loin/ la page « Aller plus loin ». */
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
         registry.addRedirectViewController("/admin", "/admin/");
         registry.addViewController("/admin/").setViewName("forward:/admin/index.html");
         registry.addViewController("/connexion").setViewName("forward:/connexion.html");
+        // Page « Aller plus loin » : Spring Boot ne sert pas tout seul l'index.html d'un sous-dossier
+        registry.addRedirectViewController("/aller-plus-loin", "/aller-plus-loin/");
+        registry.addViewController("/aller-plus-loin/").setViewName("forward:/aller-plus-loin/index.html");
     }
 }

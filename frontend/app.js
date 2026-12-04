@@ -136,7 +136,7 @@ function dessinerPoints() {
 function majCompteur() {
   const total = Object.values(map.counts).reduce((a, b) => a + b, 0);
   $('count').textContent = total.toLocaleString('fr-FR');
-  $('domLine').textContent = `+ ${map.outreMer.toLocaleString('fr-FR')} en Outre-mer` + (DEMO ? ' · données de démonstration' : '');
+  $('domLine').textContent = `+ ${map.outreMer.toLocaleString('fr-FR')} en Outre-mer` + ((DEMO || map.demonstration) ? ' · données de démonstration' : '');
   majInfosRegion();
 }
 
@@ -151,7 +151,7 @@ function majInfosRegion() {
   $('regionInfoText').textContent = total
     ? `En ${region.nom}, ${total.toLocaleString('fr-FR')} ${total === 1 ? 'personne sait' : 'personnes savent'} déjà repérer les signes chez les jeunes parents. Rejoignez-les.`
     : 'Personne ici pour l’instant. Soyez la première veilleuse de la région.';
-  $('regionInfoCount').textContent = `${total.toLocaleString('fr-FR')} ${total === 1 ? 'veilleuse' : 'veilleuses'}${DEMO ? ' · simulation' : ''}`;
+  $('regionInfoCount').textContent = `${total.toLocaleString('fr-FR')} ${total === 1 ? 'veilleuse' : 'veilleuses'}${(DEMO || map.demonstration) ? ' · simulation' : ''}`;
   $('regionInfo').hidden = false;
 }
 
@@ -439,9 +439,15 @@ document.querySelectorAll('[data-share]').forEach(preparerPartage);
 /* ---------- Démarrage ---------- */
 $('year').textContent = new Date().getFullYear();
 dessinerCarte();
+// Le backend gratuit (Render) s'endort après 15 min sans visite : le premier chargement peut prendre une minute.
+const reveil = DEMO ? null : setTimeout(() => {
+  $('domLine').textContent = 'La carte se réveille, cela peut prendre jusqu’à une minute…';
+}, 4000);
 // Retour depuis Genially (bouton « J’ai terminé » de la dernière diapo → …/#fin)
 if (location.hash === '#fin') { finDeVideo(); $('video').scrollIntoView(); }
 api.stats().then((s) => {
+  clearTimeout(reveil);
+  map.demonstration = !!s.demonstration; // serveur lancé avec le profil démo
   map.counts = s.departements || {};
   map.outreMer = s.outreMer || 0;
   dessinerPoints(); majCompteur();
@@ -457,6 +463,7 @@ api.stats().then((s) => {
     panneau('panelDone');
   }
 }).catch(() => {
+  clearTimeout(reveil);
   $('count').textContent = '–';
   $('domLine').textContent = 'La carte n’a pas pu être chargée.';
 });

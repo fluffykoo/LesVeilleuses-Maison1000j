@@ -1,0 +1,7 @@
+.git
+.idea
+images
+backend/target
+backend/data
+**/node_modules
+**/.DS_Store

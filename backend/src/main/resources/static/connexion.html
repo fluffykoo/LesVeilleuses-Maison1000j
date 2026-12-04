@@ -129,7 +129,7 @@ button[type=submit][disabled]{opacity:.7;cursor:wait}
     </form>
 
     <p class="pied">Mot de passe oublié ? Contactez la personne qui gère le site.<br>
-      <a href="http://localhost:5500">Retour au site Les Veilleuses</a></p>
+      <a href="/" id="retourSite">Retour au site Les Veilleuses</a></p>
   </section>
 </main>
 
@@ -146,6 +146,9 @@ button[type=submit][disabled]{opacity:.7;cursor:wait}
     document.getElementById('envoyer').disabled = true;
     document.getElementById('envoyer').textContent = 'Connexion…';
   });
+
+  // Lien « Retour au site » : l'adresse du site est réglée côté serveur (SITE_URL)
+  fetch('/api/site').then((r) => r.json()).then((s) => { if (s.url) document.getElementById('retourSite').href = s.url; }).catch(() => {});
 
   // Afficher / masquer le mot de passe
   const voir = document.getElementById('voir'), mdp = document.getElementById('password');
